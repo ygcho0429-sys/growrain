@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FAF8F5">
-<meta name="description" content="그로우레인은 현장에서 출발합니다. 툴이나 광고를 붙이기 전에 대표의 판단 기준부터 함께 점검하고, 브랜드·홈페이지·AI 구조를 고객사 명의로 세워 스스로 자라게 합니다.">
-<title>그로우레인 홈페이지</title>
+<meta name="description" content="에어컨·설비·청소 같은 현장 사장님을 위한 판단 설계. 판단 기준부터 점검하고, 홈페이지·네이버 노출·현장 콘텐츠를 사장님 명의로 세운 뒤 직접 굴리는 법까지 함께합니다.">
+<title>그로우레인 | 현장 사장님의 판단 설계, 문의가 들어오는 구조</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="그로우레인 GROWRAIN">
+<meta property="og:title" content="그로우레인 | 혼자 버티는 사업은 끝, 이제 스스로 자라는 구조를 만듭니다">
+<meta property="og:description" content="판단 기준부터 점검하고, 홈페이지·네이버 노출·현장 콘텐츠를 사장님 명의로 세웁니다. 20분 무료 구조 진단.">
+<link rel="icon" type="image/png" href="logo-mark.png">
 <style>
   :root{
     --paper:#FAF8F5;
@@ -685,7 +691,7 @@
   .mission-vals{margin-top:14px;font-size:11.8px;letter-spacing:.02em;color:var(--muted-2);line-height:1.7;word-break:keep-all}
 
   /* ---------- what we build ---------- */
-  .offs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.8vw,20px);margin-top:clamp(26px,3.6vw,40px)}
+  .offs{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.8vw,20px);margin-top:clamp(26px,3.6vw,40px)}
   .off{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,2.4vw,26px);display:flex;flex-direction:column}
   .off .n{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--orange-d);margin-bottom:11px}
   .off h3{font-size:clamp(1.02rem,2vw,1.16rem);font-weight:800;letter-spacing:-0.035em;line-height:1.45;margin-bottom:9px;word-break:keep-all}
@@ -706,13 +712,38 @@
   }
   @media (max-width:980px){
     .bchain{grid-template-columns:1fr 1fr}
-    .offs{grid-template-columns:1fr}
+    .offs{grid-template-columns:1fr 1fr}
     .off ul{margin-top:14px}
   }
   @media (max-width:760px){
     .blfs li{grid-template-columns:1fr;gap:4px}
     .cmp td.old::before{content:"외주 · 대행"}
   }
+  @media (max-width:600px){
+    .offs{grid-template-columns:1fr}
+  }
+  /* hero: who we work with */
+  .hero-for{display:flex;flex-wrap:wrap;gap:6px;margin-top:clamp(14px,2vw,18px);max-width:34em}
+  .hero-for li{font-size:12.4px;font-weight:600;color:var(--wine);background:rgba(59,29,26,.055);border:1px solid var(--line);padding:5px 10px;border-radius:99px;white-space:nowrap}
+  /* form: honeypot + send error */
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .send-err{margin:0 0 12px;padding:12px 14px;border:1px solid #C0392B;background:#FEF7F6;border-radius:var(--r);font-size:13.2px;line-height:1.65;color:#8E2A1F;word-break:keep-all}
+  .send-err[hidden]{display:none}
+  .submit[disabled]{opacity:.6;cursor:wait}
+  /* mobile sticky CTA */
+  .mcta{display:none}
+  @media (max-width:760px){
+    .mcta{
+      display:flex;align-items:center;justify-content:center;gap:6px;
+      position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:120;
+      padding:15px 18px;border-radius:var(--r);font-size:15.5px;font-weight:800;letter-spacing:-0.02em;color:#fff;
+      background:linear-gradient(135deg,#E85D22 0%,#D24E15 55%,#C1440F 100%);box-shadow:0 14px 30px -12px rgba(193,68,15,.95);
+      transform:translateY(160%);transition:transform .3s ease;
+    }
+    .mcta.on{transform:none}
+    .foot{padding-bottom:84px}
+  }
+  @media (prefers-reduced-motion:reduce){ .mcta{transition:none} }
   @media (max-width:520px){
     .field label.cbox{font-size:12.6px}
     .cmore{font-size:11.4px}
@@ -729,11 +760,11 @@
       <span><b>그로우레인</b><small>GROWRAIN</small></span>
     </a>
     <nav class="nav" aria-label="주요 섹션">
+      <a href="#work">하는 일</a>
       <a href="#belief">판단 설계</a>
       <a href="#story">대표 이야기</a>
-      <a href="#work">하는 일</a>
-      <a href="#mg">마스터그린</a>
       <a href="#proof">가치 입증</a>
+      <a href="#process">진행 순서</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-primary btn-sm nav-cta" href="#contact">
@@ -745,9 +776,9 @@
   </div>
   <div class="progress" aria-hidden="true"><i id="progBar"></i></div>
   <div class="menu" id="menu">
+    <a href="#work">그로우레인이 하는 일</a>
     <a href="#belief">판단 설계</a>
     <a href="#story">대표 이야기</a>
-    <a href="#work">그로우레인이 하는 일</a>
     <a href="#mg">마스터그린</a>
     <a href="#proof">가치 입증</a>
     <a href="#compare">외주와 자립의 차이</a>
@@ -763,17 +794,19 @@
   <section class="hero" aria-labelledby="heroTitle">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="badge"><i aria-hidden="true"></i>현장에서 시작한 판단 설계</p>
+        <p class="badge"><i aria-hidden="true"></i>현장 사장님을 위한 판단 설계</p>
         <h1 id="heroTitle">혼자 버티는 사업은 끝,<br>이제 <em>스스로 자라는 구조</em>를<br>만듭니다</h1>
         <p class="hero-sub">
-          사업이 흔들리는 건 실력이 부족해서가 아니었습니다.
-          대표 한 사람의 판단과 시간에 모든 게 묶여 있으면, 잘해도 오래 버티지 못합니다.
-          <strong>그로우레인은 그 판단을 묶고 있는 기준부터 함께 점검하고, 대표님이 없어도 돌아가는 구조를 세웁니다.</strong>
+          기술은 자신 있는데 문의가 들쭉날쭉하다면, 실력이 아니라 구조의 문제입니다.
+          <strong>그로우레인은 사장님의 판단 기준부터 점검하고, 그 위에 홈페이지·네이버 노출·현장 콘텐츠를 사장님 명의로 세운 뒤, 직접 굴리는 법까지 함께합니다.</strong>
         </p>
+        <ul class="hero-for" aria-label="주로 함께하는 업종">
+          <li>에어컨·공조기 세관</li><li>배관·누수·설비</li><li>입주·홈케어 청소</li><li>철거·인테리어 현장</li><li>동네 매장·1인 사업</li>
+        </ul>
         <p class="hero-claim">광고가 아니라, 대표의 판단 설계가 먼저입니다.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#contact">20분 무료 구조 진단 신청</a>
-          <a class="btn btn-ghost" href="#story">대표 이야기 보기</a>
+          <a class="btn btn-ghost" href="#work">무엇을 하는지 보기</a>
         </div>
         <p class="hero-note"><span>상담 1회</span><i>·</i><span>비용 없음</span><i>·</i><span>강매 없음</span><i>·</i><span>영업 전화 없음</span></p>
       </div>
@@ -810,10 +843,67 @@
     </div>
   </section>
 
-  <!-- ================= 01 BELIEF ================= -->
+  <!-- ================= 01 WORK ================= -->
+  <section class="sec" id="work" style="background:var(--paper-2);border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">01</span><i class="dash" aria-hidden="true"></i><span class="lab">하는 일</span></div>
+      <h2 class="sec-title reveal">문의가 끊기지 않으려면,<br><span class="thin">네 가지가 이어져야 합니다.</span></h2>
+      <p class="sec-sub reveal d1">보여야 하고, 찾아져야 하고, 믿을 근거가 쌓여야 하고, 사장님 손으로 계속 굴러가야 합니다. 하나만 있으면 금방 멈춥니다. <b>단계마다 판단 기준부터 정하고, 필요한 것만 만듭니다.</b></p>
+
+      <div class="offs">
+        <article class="off reveal d1">
+          <span class="n">01 · 기반</span>
+          <h3>홈페이지 · 문의 구조</h3>
+          <p>휴대폰 첫 화면에서 무엇을 하는 곳인지, 왜 믿어도 되는지, 어떻게 연락하는지가 바로 보이게 만듭니다.</p>
+          <ul>
+            <li>모바일 우선 홈페이지</li>
+            <li>전화 · 카카오톡 · 문의 동선</li>
+            <li>작업 사례 · 지켜온 원칙</li>
+          </ul>
+        </article>
+        <article class="off reveal d2">
+          <span class="n">02 · 유입</span>
+          <h3>네이버 노출 세팅</h3>
+          <p>우리 동네에서 검색하는 손님이 먼저 만나는 곳은 네이버입니다. 플레이스와 검색에서 제대로 보이도록 정리합니다.</p>
+          <ul>
+            <li>스마트플레이스 정보 정비</li>
+            <li>지역 · 업종 검색어 정리</li>
+            <li>리뷰가 쌓이는 요청 흐름</li>
+          </ul>
+        </article>
+        <article class="off reveal d3">
+          <span class="n">03 · 콘텐츠</span>
+          <h3>현장 기록이 글이 되는 구조</h3>
+          <p>매일 하는 작업이 곧 콘텐츠입니다. 사진 몇 장과 한 줄 메모가 블로그 글과 짧은 영상이 되도록 흐름을 만듭니다.</p>
+          <ul>
+            <li>작업 사진 → 글 · 영상</li>
+            <li>AI로 초안, 사장님은 확인만</li>
+            <li>꾸준히 올리는 발행 일정</li>
+          </ul>
+        </article>
+        <article class="off reveal d3">
+          <span class="n">04 · 운영</span>
+          <h3>직접 굴리는 법 · 자동화</h3>
+          <p>만들어 놓고 끝나지 않게, 사장님이 직접 운영할 수 있을 때까지 함께합니다. 반복되는 응대와 견적은 줄입니다.</p>
+          <ul>
+            <li>운영 교육 · 매뉴얼</li>
+            <li>문의 응대 · 견적 템플릿</li>
+            <li>월 점검 (필요한 분만)</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="own reveal d2">
+        <b>계정까지 100% 사장님 소유</b>
+        <p>도메인·계정·소스·매뉴얼 모두 처음부터 사장님 명의입니다. 혼자 굴리실 수 있으면 넘겨 드리고, 손이 모자라면 월 단위로 함께 관리합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 BELIEF ================= -->
   <section class="sec" id="belief">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="num">01</span><i class="dash" aria-hidden="true"></i><span class="lab">판단 설계</span></div>
+      <div class="sec-head reveal"><span class="num">02</span><i class="dash" aria-hidden="true"></i><span class="lab">판단 설계</span></div>
       <h2 class="sec-title reveal">방향이 어긋난 기준이<br><span class="thin">잘못된 결정을 만듭니다.</span></h2>
       <p class="sec-sub reveal d1">사업이 막히는 이유는 대개 실력이 아니라 판단입니다. 그 판단 밑에는, 한 번도 점검해 보지 않은 기준이 깔려 있습니다. <b>툴이나 광고를 붙이기 전에, 돈과 시간이 새는 사업 판단 기준부터 함께 점검합니다.</b></p>
 
@@ -862,14 +952,14 @@
       </ul>
 
       <p class="bnote reveal d2">이 기준들은 게을러서 생긴 게 아닙니다. 하루하루 버티느라 급하게 내린 결론입니다. 그래서 비난하지 않고, 함께 확인합니다. “지금도 이게 맞는가?” 하고요.</p>
-      <p class="bnote reveal d3">수년 동안 제 사업에서 내린 판단들을 하나씩 되짚고, 기준을 다시 세워 왔습니다. <b>방향이 어긋난 기준이 잘못된 결정을 만들고, 그 결정이 사업의 구조를 만든다</b> — 제가 현장에서 확인한 것은 이 한 줄이었습니다. 그래서 그로우레인이 가장 먼저 하는 일은 툴을 깔거나 홍보를 돌리는 것이 아니라, 대표의 판단을 묶고 있는 기준을 함께 점검하고 방향을 잡는 일, <b>판단 설계</b>입니다.</p>
+      <p class="bnote reveal d3">그래서 홈페이지를 만들기 전에, 광고 한 줄을 쓰기 전에 이 기준부터 함께 봅니다. 무엇을 먼저 하고 무엇을 하지 않을지 정하는 일, 그로우레인은 이것을 <b>판단 설계</b>라고 부릅니다. 앞의 네 가지는 모두 이 판단 위에서 만듭니다.</p>
     </div>
   </section>
 
-  <!-- ================= 02 STORY ================= -->
+  <!-- ================= 03 STORY ================= -->
   <section class="story" id="story">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="num">02</span><i class="dash" aria-hidden="true"></i><span class="lab">대표 이야기</span></div>
+      <div class="sec-head reveal"><span class="num">03</span><i class="dash" aria-hidden="true"></i><span class="lab">대표 이야기</span></div>
       <div class="story-grid">
         <div>
           <h2 class="sec-title reveal">책상이 아니라,<br><span class="thin">현장에서 배웠습니다.</span></h2>
@@ -970,52 +1060,6 @@
     </div>
   </section>
 
-  <!-- ================= 03 WORK ================= -->
-  <section class="sec" id="work" style="background:var(--paper-2);border-top:1px solid var(--line)">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="num">03</span><i class="dash" aria-hidden="true"></i><span class="lab">하는 일</span></div>
-      <h2 class="sec-title reveal">대신 해 드리는 게 아니라,<br><span class="thin">남겨 드립니다.</span></h2>
-      <p class="sec-sub reveal d1">대행사처럼 제 계정에 묶어 두지 않습니다. 브랜드의 본질을 정리하는 일부터 홈페이지·콘텐츠, AI·자동화 구조까지 — 전부 고객사 이름으로 만들고 넘깁니다.</p>
-
-      <div class="offs">
-        <article class="off reveal d1">
-          <span class="n">01</span>
-          <h3>브랜드 본질 정리</h3>
-          <p>무엇을 하는 곳이고, 누구를 위해 무엇을 지키는지. 대표 안에 있는 판단 기준을 말로 꺼내 한 장으로 정리합니다. 방향은 여기서 정해집니다.</p>
-          <ul>
-            <li>무엇을 지키는가</li>
-            <li>누구에게 말하는가</li>
-            <li>무엇으로 믿게 하는가</li>
-          </ul>
-        </article>
-        <article class="off reveal d2">
-          <span class="n">02</span>
-          <h3>홈페이지 · 콘텐츠</h3>
-          <p>정리한 말을 고객이 믿을 수 있는 화면과 글로 옮깁니다. 현장 사진, 작업 과정, 지켜온 원칙 — 과장 대신 근거로 보여 드립니다.</p>
-          <ul>
-            <li>홈페이지 · 문의 구조</li>
-            <li>현장 기록과 콘텐츠</li>
-            <li>신뢰를 쌓는 글</li>
-          </ul>
-        </article>
-        <article class="off reveal d3">
-          <span class="n">03</span>
-          <h3>AI · 업무 자동화</h3>
-          <p>견적·응대·기록처럼 매일 반복되는 일을 줄입니다. 사장님이 이해하고 직접 고칠 수 있는 수준으로만 만듭니다.</p>
-          <ul>
-            <li>문의 응대</li>
-            <li>견적 · 기록</li>
-            <li>운영 매뉴얼</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="own reveal d2">
-        <b>계정까지 100% 고객사 소유</b>
-        <p>도메인·소스·매뉴얼까지 넘깁니다. 저와 일이 끝나도 구조는 그대로 돌아갑니다.</p>
-      </div>
-    </div>
-  </section>
 
   <!-- ================= 04 MASTERGREEN ================= -->
   <section class="sec" id="mg">
@@ -1198,7 +1242,7 @@
     <div class="wrap">
       <div class="sec-head reveal"><span class="num">07</span><i class="dash" aria-hidden="true"></i><span class="lab">적합</span></div>
       <h2 class="sec-title reveal">모두에게 맞는 구조는 없습니다.<br><span class="thin">먼저 솔직하게 말씀드립니다.</span></h2>
-      <p class="sec-sub reveal d1">함께 판단 기준을 점검하고 방향을 잡는 작업이라, 아무나 받지 않습니다. <b>자기 기준을 돌아볼 준비가 된 분</b>과 오래 갑니다.</p>
+      <p class="sec-sub reveal d1">판단 기준을 함께 점검하고, 결국 사장님이 직접 굴려야 하는 일입니다. 그래서 <b>배우고 바꿀 의지가 있는 분</b>과 오래 갑니다.</p>
 
       <div class="fit">
         <div class="fit-box fit-yes reveal d1">
@@ -1206,10 +1250,10 @@
           <p class="cap">지금의 판단 기준을 한 번 점검해 볼 수 있는 대표님.</p>
           <ul>
             <li><span class="m">✓</span><span><b>자기 사업의 판단 기준</b>을 돌아볼 준비가 된 분</span></li>
-            <li><span class="m">✓</span><span>방향이 어긋났다면 <b>기준부터 바꿀 수 있는</b> 분</span></li>
+            <li><span class="m">✓</span><span>기술은 자신 있는데 <b>문의가 들쭉날쭉한</b> 분</span></li>
             <li><span class="m">✓</span><span>브랜드와 구조를 <b>내 이름으로</b> 갖고 싶은 분</span></li>
             <li><span class="m">✓</span><span>현장은 있는데 <b>온라인에 할 말</b>이 아직 없는 분</span></li>
-            <li><span class="m">✓</span><span>이해할 때까지 물어봐 주실 분</span></li>
+            <li><span class="m">✓</span><span>하루 30분이라도 <b>직접 배워서 굴려 볼</b> 분</span></li>
           </ul>
         </div>
         <div class="fit-box fit-no reveal d2">
@@ -1252,16 +1296,16 @@
         <li class="step reveal d3">
           <span class="bar" aria-hidden="true"></span>
           <p class="no">STEP 03</p>
-          <h3>홈페이지 · 콘텐츠 · AI 구축</h3>
-          <p>정리한 말을 화면과 글로 옮기고, 반복 업무를 줄이는 구조를 고객사 명의로 만듭니다.</p>
-          <p class="meta">제작 · 검수</p>
+          <h3>기반 · 유입 · 콘텐츠 구축</h3>
+          <p>홈페이지와 문의 동선, 네이버 노출, 현장 기록이 글이 되는 흐름을 사장님 명의로 만듭니다.</p>
+          <p class="meta">제작 · 세팅 · 검수</p>
         </li>
         <li class="step reveal d3">
           <span class="bar" aria-hidden="true"></span>
           <p class="no">STEP 04</p>
-          <h3>자립 이관</h3>
-          <p>계정·도구·매뉴얼을 넘기고, 손을 떼는 연습을 합니다. 이후엔 필요할 때만 부르시면 됩니다.</p>
-          <p class="meta">인수인계 · 매뉴얼</p>
+          <h3>운영 교육 · 자립</h3>
+          <p>직접 굴리는 법을 몸에 익힐 때까지 함께 운영합니다. 혼자 되시면 넘겨 드리고, 손이 모자라면 월 단위로 함께 관리합니다.</p>
+          <p class="meta">교육 · 매뉴얼 · 월 관리 선택</p>
         </li>
       </ol>
     </div>
@@ -1313,7 +1357,7 @@
           <div class="acc-body" id="q3">
             <div class="acc-inner"><div class="acc-pad">
               <p class="punch"><span class="k">답</span>광고를 대신 돌려드리는 곳이 아닙니다.</p>
-              <p class="acc-a">판단 설계로 방향을 잡고, 브랜드의 본질과 말을 정리한 뒤, 홈페이지·콘텐츠·AI 구조를 <b>고객사 명의</b>로 만들어 넘깁니다. 계정도, 도메인도, 소스도 고객사 것입니다. 계약이 끝나도 구조는 그대로 남고, 제가 빠져도 돌아갑니다. 다시 맡기고 싶으실 때만 연락하시면 됩니다.</p>
+              <p class="acc-a">판단 설계로 방향을 잡고, 그 위에 홈페이지·네이버 노출·콘텐츠 구조를 <b>사장님 명의</b>로 만듭니다. 계정도, 도메인도, 소스도 사장님 것입니다. 그리고 직접 굴리는 법을 가르쳐 드립니다. 계약이 끝나도 구조는 그대로 남습니다. 월 관리는 원하는 분만 선택하시면 됩니다.</p>
               <div class="tags"><span>자립</span><span>100% 소유</span><span>매뉴얼 이관</span></div>
             </div></div>
           </div>
@@ -1328,11 +1372,11 @@
           <div class="acc-body" id="q4">
             <div class="acc-inner"><div class="acc-pad">
               <p class="punch"><span class="k">답</span>숨은 비용 없이, 항목별로 먼저 적어 드립니다.</p>
-              <p class="acc-a">일의 범위에 따라 다르기 때문에, 진단 후 <b>세 영역으로 나눠</b> 정리합니다. 무엇에 얼마가 들고, 매달 나갈 돈이 있는지까지 한 장에 적어 드립니다. 그 견적을 보고 진행하지 않으셔도 됩니다.</p>
+              <p class="acc-a">일의 범위에 따라 다르기 때문에, 진단 후 <b>한 번 만드는 비용과 매달 나가는 비용을 나눠</b> 정리합니다. 무엇에 얼마가 드는지 한 장에 적어 드리고, 그 견적을 보고 진행하지 않으셔도 됩니다.</p>
               <div class="area-rows">
-                <div><b>브랜드 본질 정리</b><p>무엇을 지키고 무엇으로 믿게 할지, 방향과 언어를 정리하는 일</p></div>
-                <div><b>홈페이지 · 문의</b><p>찾아온 손님이 문의와 예약까지 이어지는 구조</p></div>
-                <div><b>AI · 업무 자동화</b><p>견적·응대·기록처럼 매일 반복되는 일을 줄이는 구조</p></div>
+                <div><b>한 번 · 기반 구축</b><p>홈페이지, 문의 동선, 네이버 노출 세팅처럼 한 번 제대로 만들면 남는 것</p></div>
+                <div><b>한 번 · 운영 교육</b><p>현장 기록을 글과 영상으로 바꾸고 직접 굴리는 법을 익히는 과정</p></div>
+                <div><b>매달 · 선택</b><p>혼자 굴리기 어려운 분만. 콘텐츠 발행과 노출 점검을 함께 관리</p></div>
               </div>
             </div></div>
           </div>
@@ -1352,6 +1396,21 @@
             </div></div>
           </div>
         </div>
+
+        <div class="acc">
+          <button class="acc-head" aria-expanded="false" aria-controls="q6">
+            <span class="acc-no">06.</span>
+            <span class="acc-q">홈페이지만 만들어 주실 수도 있나요?</span>
+            <span class="acc-ico" aria-hidden="true"></span>
+          </button>
+          <div class="acc-body" id="q6">
+            <div class="acc-inner"><div class="acc-pad">
+              <p class="punch"><span class="k">답</span>가능하지만, 먼저 권하지는 않습니다.</p>
+              <p class="acc-a">홈페이지는 문의 구조의 한 부품입니다. 네이버에서 찾아지지 않고 새 글이 쌓이지 않으면, 잘 만든 홈페이지도 조용히 멈춰 있습니다. 진단에서 <b>지금 사장님께 무엇이 먼저인지</b>부터 말씀드리고, 그래도 홈페이지만 필요하시면 그 범위로 견적을 드립니다.</p>
+              <div class="tags"><span>부품이 아니라 구조</span><span>필요한 것만</span></div>
+            </div></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1361,8 +1420,8 @@
     <div class="wrap contact-grid">
       <div>
         <div class="sec-head"><span class="num">10</span><i class="dash" aria-hidden="true"></i><span class="lab">상담 신청</span></div>
-        <h2>20분이면, 지금 어디서 판단이 막혀 있는지 알 수 있습니다.</h2>
-        <p class="lede">아무나 받지 않습니다. 함께 판단 기준을 점검하고 방향을 잡는 일이라, 자기 기준을 한 번 돌아볼 준비가 된 분과 이야기합니다. 지금 상황을 짧게 적어 주세요.</p>
+        <h2>20분이면, 지금 문의가 어디서 막혀 있는지 알 수 있습니다.</h2>
+        <p class="lede">홈페이지, 네이버, 콘텐츠, 운영 중 어디가 먼저인지 순서로 짚어 드립니다. 지금 상황을 짧게 적어 주세요.</p>
         <ul class="c-list">
           <li><span class="m" aria-hidden="true">✓</span><span><b>진단은 무료입니다.</b> 결과를 듣고 진행 여부를 정하시면 됩니다.</span></li>
           <li><span class="m" aria-hidden="true">✓</span><span>상담 전후로 <b>영업 전화는 드리지 않습니다.</b></span></li>
@@ -1407,10 +1466,11 @@
               <label for="concern">현재 가장 급한 고민<span class="req">*</span></label>
               <select id="concern" name="concern">
                 <option value="">선택해 주세요</option>
-                <option value="방향">방향이 안 잡혀요 (판단 설계)</option>
-                <option value="브랜드">브랜드를 어떻게 말할지 모르겠어요</option>
+                <option value="방향">무엇부터 해야 할지 모르겠어요 (판단 설계)</option>
                 <option value="홈페이지">홈페이지·문의 구조가 없어요</option>
-                <option value="자동화">반복 업무가 너무 많아요 (자동화)</option>
+                <option value="유입">네이버에서 잘 안 보여요 (유입)</option>
+                <option value="콘텐츠">글·영상을 꾸준히 못 올려요 (콘텐츠)</option>
+                <option value="자동화">응대·견적 같은 반복 업무가 많아요</option>
                 <option value="기타">그 외 (기타)</option>
               </select>
               <p class="msg">가장 가까운 항목을 골라 주세요.</p>
@@ -1450,7 +1510,9 @@
               <p class="msg">개인정보 수집·이용에 동의해 주세요.</p>
             </div>
 
-            <button type="submit" class="btn btn-primary submit">20분 무료 구조 진단 신청</button>
+            <div class="hp" aria-hidden="true"><label for="website">웹사이트</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+            <p class="send-err" id="sendErr" role="alert" hidden>전송하지 못했습니다. 잠시 후 다시 눌러 주세요. 계속 안 되면 유튜브·스레드 메시지로 남겨 주셔도 됩니다.</p>
+            <button type="submit" class="btn btn-primary submit" id="submitBtn">20분 무료 구조 진단 신청</button>
             <p class="form-foot">입력하신 정보는 상담 목적으로만 사용합니다.</p>
           </form>
 
@@ -1521,6 +1583,8 @@
     </div>
   </div>
 </footer>
+
+<a class="mcta" id="mcta" href="#contact" aria-hidden="true" tabindex="-1">20분 무료 구조 진단 신청 <span aria-hidden="true">→</span></a>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
   <button class="lb-x" type="button" aria-label="닫기">✕</button>
@@ -1697,21 +1761,47 @@
         return;
       }
 
-      try {
-        localStorage.setItem('inquiry_name', name);
-        localStorage.setItem('inquiry_phone', phone ? phone.value : '');
-        localStorage.setItem('inquiry_concern', concern);
-        localStorage.setItem('inquiry_timing', timing);
-        localStorage.setItem('inquiry_message', message);
-        localStorage.setItem('inquiry_submitted', new Date().toISOString());
-      } catch (err) {}
+      var hpEl = document.getElementById('website');
+      var payload = {
+        name: name,
+        phone: phone ? phone.value : '',
+        concern: concern,
+        timing: timing,
+        message: message,
+        agree: true,
+        website: hpEl ? hpEl.value : ''
+      };
+      var sendErr = document.getElementById('sendErr');
+      var submitBtn = document.getElementById('submitBtn');
+      if (sendErr) sendErr.hidden = true;
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '보내는 중…'; }
 
-      if (doneName) doneName.textContent = name;
-      form.style.display = 'none';
-      if (done) {
-        done.classList.add('show');
-        done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      function finish(ok) {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '20분 무료 구조 진단 신청'; }
+        if (!ok) {
+          if (sendErr) { sendErr.hidden = false; sendErr.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          return;
+        }
+        if (doneName) doneName.textContent = name;
+        form.reset();
+        form.style.display = 'none';
+        if (done) {
+          done.classList.add('show');
+          done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
       }
+
+      var xhr;
+      try {
+        xhr = new XMLHttpRequest();
+        xhr.open('POST', '/api/inquiry', true);
+        xhr.setRequestHeader('Content-Type', 'application/json');
+        xhr.timeout = 15000;
+        xhr.onload = function () { finish(xhr.status >= 200 && xhr.status < 300); };
+        xhr.onerror = function () { finish(false); };
+        xhr.ontimeout = function () { finish(false); };
+        xhr.send(JSON.stringify(payload));
+      } catch (err) { finish(false); }
     });
 
     document.getElementById('name').addEventListener('input', function () { setErr('name', false); });
@@ -1728,6 +1818,20 @@
       form.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   }
+  /* mobile sticky CTA: show after hero, hide near the form */
+  var mcta = document.getElementById('mcta');
+  var heroEl = document.querySelector('.hero');
+  var contactEl = document.getElementById('contact');
+  function onCta() {
+    if (!mcta || !heroEl || !contactEl) return;
+    var past = heroEl.getBoundingClientRect().bottom < 0;
+    var atForm = contactEl.getBoundingClientRect().top < window.innerHeight;
+    mcta.classList.toggle('on', past && !atForm);
+  }
+  window.addEventListener('scroll', onCta, { passive: true });
+  window.addEventListener('resize', onCta);
+  onCta();
+
   /* proof photo lightbox */
   var lb = document.getElementById('lb');
   var lbImg = document.getElementById('lbImg');
