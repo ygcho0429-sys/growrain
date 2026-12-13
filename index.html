@@ -225,69 +225,10 @@
   .mission p{font-family:Hahmlet,"Nanum Myeongjo",serif;font-size:clamp(1.22rem,2.9vw,1.72rem);line-height:1.55;letter-spacing:-0.02em;color:var(--wine);font-weight:600}
   .mission span{font-size:11.5px;letter-spacing:.14em;color:var(--muted-2);font-weight:600}
 
-  /* ---------- value proof: fit-first case studies ---------- */
+  /* ---------- proof quote ---------- */
   .pf-quote{margin:clamp(24px,3.2vw,34px) 0 0;padding-left:clamp(16px,2.2vw,24px);border-left:2px solid var(--orange)}
   .pf-quote blockquote{margin:0;max-width:34em;font-family:Hahmlet,"Nanum Myeongjo",serif;font-size:clamp(1.04rem,2.3vw,1.34rem);line-height:1.72;letter-spacing:-0.025em;color:var(--wine);font-weight:600;word-break:keep-all}
   .pf-quote figcaption{margin-top:10px;font-size:11.6px;letter-spacing:.01em;color:var(--muted-2)}
-
-  .cs{display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,1fr);gap:clamp(20px,3.4vw,52px);padding:clamp(26px,3.6vw,44px) 0;border-top:1px solid var(--line-2)}
-  .cs:last-of-type{border-bottom:1px solid var(--line-2)}
-  .cs-head,.cs-body{min-width:0}
-  .cs-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-  .cs-no{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--orange-d);font-feature-settings:"tnum"}
-  .cs-cat{font-size:10.4px;font-weight:700;letter-spacing:-0.01em;color:var(--wine);background:rgba(59,29,26,.055);padding:4px 9px;border-radius:3px}
-  .cs-head h3{margin-top:13px;font-size:clamp(1.14rem,2.4vw,1.44rem);font-weight:800;letter-spacing:-0.042em;line-height:1.42;color:var(--ink);word-break:keep-all}
-  .cs-fit{padding-left:clamp(16px,2vw,22px);border-left:2px solid var(--orange)}
-  .cs-lab{display:block;font-size:9.4px;font-weight:800;letter-spacing:.17em;color:var(--muted-2);margin-bottom:8px}
-  .cs-fit .cs-lab{color:var(--orange-d)}
-  .cs-fit p{font-family:Hahmlet,"Nanum Myeongjo",serif;font-size:clamp(1.01rem,2.15vw,1.24rem);line-height:1.7;letter-spacing:-0.02em;color:var(--wine);font-weight:600;word-break:keep-all}
-  .cs-do{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,30px);margin-top:clamp(18px,2.4vw,24px);padding-top:clamp(15px,2vw,20px);border-top:1px solid var(--line)}
-  .cs-do p{font-size:clamp(13.2px,1.75vw,14px);line-height:1.82;color:var(--muted);word-break:keep-all}
-  .cs-do div:last-child p{color:var(--ink-2)}
-  .cs-do b{color:var(--ink);font-weight:600}
-  .pf-close{margin-top:clamp(22px,3vw,30px);padding:clamp(16px,2.2vw,20px) clamp(16px,2.2vw,22px);background:var(--white);border:1px solid var(--line);border-left:2px solid var(--orange);border-radius:var(--r);font-size:clamp(13.8px,1.85vw,15px);line-height:1.75;font-weight:700;letter-spacing:-0.02em;color:var(--ink-2);word-break:keep-all}
-
-  .shot{
-    position:relative;display:block;width:100%;max-width:100%;padding:0;border:0;
-    background:var(--paper-2);border-radius:8px;overflow:hidden;cursor:zoom-in;isolation:isolate;
-    box-shadow:0 34px 62px -52px rgba(27,24,21,.95);
-    transition:box-shadow .3s ease;
-  }
-  .shot:hover{box-shadow:0 44px 70px -50px rgba(27,24,21,1)}
-  .shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-  .shot:hover img{transform:scale(1.04)}
-  .shot::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(14,11,9,0) 50%,rgba(14,11,9,.45) 100%);opacity:0;transition:opacity .3s ease}
-  .shot:hover::after,.shot:focus-visible::after{opacity:1}
-  .shot-zoom{
-    position:absolute;right:11px;bottom:11px;z-index:2;display:inline-flex;align-items:center;gap:6px;
-    font-size:10.5px;font-weight:800;letter-spacing:.03em;color:#fff;line-height:1;
-    background:rgba(27,24,21,.66);padding:8px 11px;border-radius:99px;
-    opacity:0;transform:translateY(5px);transition:opacity .26s ease,transform .26s ease;
-  }
-  .shot:hover .shot-zoom,.shot:focus-visible .shot-zoom{opacity:1;transform:none}
-
-  @media (max-width:860px){
-    .cs{grid-template-columns:minmax(0,1fr);gap:clamp(14px,2.2vw,18px)}
-  }
-  @media (max-width:520px){
-    .cs-do{grid-template-columns:1fr;gap:16px}
-    .cs-fit p{font-size:1.02rem}
-  }
-
-  /* ---------- lightbox ---------- */
-  .lb{position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);background:rgba(12,9,7,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-  .lb[hidden]{display:none}
-  .lb figure{margin:0;width:100%;max-width:min(1180px,100%)}
-  .lb img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;border-radius:6px;background:#0E0B09}
-  .lb figcaption{margin-top:12px;font-size:12.4px;line-height:1.6;color:rgba(250,248,245,.82);text-align:center;word-break:keep-all}
-  .lb-x{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:99px;border:1px solid rgba(250,248,245,.32);background:rgba(27,24,21,.55);color:#fff;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s}
-  .lb-x:hover{background:rgba(27,24,21,.9);border-color:rgba(250,248,245,.6)}
-  body.lb-open{overflow:hidden}
-
-  @media (prefers-reduced-motion:reduce){
-    .shot img,.shot::after,.shot-zoom{transition:none}
-    .shot:hover img{transform:none}
-  }
 
   /* ---------- fit ---------- */
   .fit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.2vw,22px);margin-top:clamp(26px,3.6vw,40px)}
@@ -341,11 +282,6 @@
   .acc-a a{color:var(--orange-d);font-weight:600;border-bottom:1px solid rgba(193,68,15,.35)}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
   .tags span{font-size:11.2px;font-weight:600;color:var(--wine);background:rgba(59,29,26,.055);border-radius:3px;padding:5px 9px;letter-spacing:-0.01em}
-  .area-rows{margin-top:15px;border-top:1px solid var(--line)}
-  .area-rows div{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline;flex-wrap:wrap}
-  .area-rows b{font-size:13.2px;font-weight:700;color:var(--ink);min-width:9.4em;letter-spacing:-0.02em}
-  .area-rows p{font-size:13.2px;color:var(--muted);line-height:1.65;word-break:keep-all}
-
   /* ---------- contact ---------- */
   .contact{background:var(--paper-2);border-top:1px solid var(--line);position:relative;overflow:hidden}
   .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(26px,4.2vw,56px);align-items:start}
@@ -534,26 +470,7 @@
     .btn,.btn-primary:hover{transition:none;transform:none}
     .progress i{transition:none}
   }
-  /* ---------- belief ---------- */
-  .bchain{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:clamp(24px,3.2vw,36px)}
-  .bchain div{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:clamp(14px,1.8vw,18px)}
-  .bchain .k{display:block;font-size:9.5px;letter-spacing:.18em;font-weight:800;color:var(--muted-2);margin-bottom:9px}
-  .bchain b{display:block;font-size:clamp(14px,1.8vw,15.4px);font-weight:800;letter-spacing:-0.03em;line-height:1.4;color:var(--ink);word-break:keep-all}
-  .bchain p{margin-top:5px;font-size:12.4px;line-height:1.62;color:var(--muted);word-break:keep-all}
-  .bchain div:last-child{background:var(--wine);border-color:var(--wine)}
-  .bchain div:last-child .k{color:rgba(250,248,245,.5)}
-  .bchain div:last-child b{color:#fff}
-  .bchain div:last-child p{color:rgba(250,248,245,.66)}
-  .bchain-note{margin-top:12px;font-size:12.4px;color:var(--muted-2);word-break:keep-all}
-
   .blist-h{margin-top:clamp(24px,3.2vw,36px);font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--muted-2)}
-  .blfs{margin-top:10px;border-top:1px solid var(--line-2)}
-  .blfs li{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(10px,2vw,26px);padding:15px 2px;border-bottom:1px solid var(--line);align-items:baseline}
-  .blfs b{font-size:clamp(14px,1.85vw,15.2px);font-weight:700;letter-spacing:-0.025em;line-height:1.55;color:var(--wine);word-break:keep-all}
-  .blfs span{font-size:13.6px;line-height:1.74;color:var(--muted);word-break:keep-all}
-  .bnote{margin-top:clamp(20px,2.8vw,28px);max-width:44em;font-size:clamp(14.4px,1.9vw,15.4px);line-height:1.94;color:var(--muted);word-break:keep-all}
-  .bnote b{color:var(--ink);font-weight:600}
-  .bnote + .bnote{margin-top:12px}
   .mission-vals{margin-top:14px;font-size:11.8px;letter-spacing:.02em;color:var(--muted-2);line-height:1.7;word-break:keep-all}
 
   /* ---------- what we build ---------- */
@@ -577,29 +494,13 @@
     .story-aside{position:static}
   }
   @media (max-width:980px){
-    .bchain{grid-template-columns:1fr 1fr}
     .offs{grid-template-columns:1fr}
     .off ul{margin-top:14px}
-  }
-  @media (max-width:760px){
-    .blfs li{grid-template-columns:1fr;gap:4px}
   }
   @media (max-width:520px){
     .field label.cbox{font-size:12.6px}
     .cmore{font-size:11.4px}
   }
-  /* ---------- work gallery ---------- */
-  .works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px);margin-top:clamp(18px,2.6vw,28px)}
-  .tile{margin:0;min-width:0}
-  .tile figcaption{padding-top:10px;min-width:0}
-  .tile-k{display:inline-block;font-size:10.4px;font-weight:700;letter-spacing:-0.01em;color:var(--wine);background:rgba(59,29,26,.055);border-radius:3px;padding:4px 9px}
-  .tile b{display:block;margin-top:6px;font-size:clamp(14px,1.7vw,15.6px);font-weight:800;letter-spacing:-0.03em;line-height:1.42;color:var(--ink);word-break:keep-all}
-  .tile-r{display:block;margin-top:4px;font-size:12.4px;line-height:1.62;color:var(--muted);word-break:keep-all}
-  .works-note{margin-top:clamp(14px,2vw,20px);font-size:12px;line-height:1.7;color:var(--muted-2);word-break:keep-all}
-  .shot.screen img{aspect-ratio:2.08/1;object-position:center 50%}
-  @media (max-width:980px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:560px){.works{grid-template-columns:minmax(0,1fr)}}
-
   /* ---------- audience lead ---------- */
   .auth-lead{padding:clamp(20px,2.8vw,32px) 0 clamp(14px,1.8vw,18px);border-bottom:1px solid rgba(250,248,245,.13);display:flex;align-items:baseline;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
   .auth-lead b{font-size:clamp(15px,2.2vw,17.5px);font-weight:800;letter-spacing:-0.03em;color:#fff}
@@ -620,31 +521,17 @@
   .fact .n small{font-size:.48em;font-weight:800;letter-spacing:-0.03em;color:var(--orange-d);margin-left:3px}
   .fact b{display:block;margin-top:9px;font-size:clamp(13.4px,1.75vw,14.4px);font-weight:800;letter-spacing:-0.03em;line-height:1.45;color:var(--ink);word-break:keep-all}
   .fact p{margin-top:5px;font-size:12.5px;line-height:1.65;color:var(--muted);word-break:keep-all}
-  .fact.accent{background:var(--wine);border-color:var(--wine)}
-  .fact.accent .n{color:#fff}
-  .fact.accent .n small{color:var(--orange)}
-  .fact.accent b{color:#fff}
-  .fact.accent p{color:rgba(255,255,255,.7)}
-  .facts-side{margin-top:clamp(12px,1.8vw,16px);font-size:12.5px;line-height:1.75;color:var(--muted-2);word-break:keep-all}
-  .facts-side b{color:var(--muted);font-weight:600}
   @media (max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:520px){.facts{grid-template-columns:minmax(0,1fr)}}
 
-  /* ---------- tuition chain note ---------- */
-  .bchain-note{margin-top:16px;max-width:48em;font-size:13.4px;line-height:1.8;color:var(--muted);word-break:keep-all}
-  .tags.chan{margin-top:10px;gap:5px}
-  .tags.chan span{font-size:11px;padding:4px 8px;color:var(--muted);background:rgba(27,24,21,.045)}
-  .bchain-note b{color:var(--ink-2);font-weight:600}
-  .bchain div:last-child p{color:rgba(250,248,245,.82)!important}
 
-  /* ---------- gains ---------- */
-  .gains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(11px,1.8vw,16px);margin-top:clamp(24px,3.2vw,34px)}
-  .gain{background:var(--white);border:1px solid var(--line);border-left:2px solid var(--orange);border-radius:var(--r);padding:clamp(15px,2.1vw,21px)}
-  .gain .g-k{display:block;font-size:10.2px;font-weight:800;letter-spacing:.16em;color:var(--muted-2);margin-bottom:7px}
-  .gain b{display:block;font-size:clamp(14.4px,1.95vw,15.6px);font-weight:800;letter-spacing:-0.032em;line-height:1.45;color:var(--ink);word-break:keep-all}
-  .gain p{margin-top:6px;font-size:13.2px;line-height:1.72;color:var(--muted);word-break:keep-all}
-  @media (max-width:640px){.gains{grid-template-columns:minmax(0,1fr)}}
-
+  /* ---------- 01 bridge / 04 shift ---------- */
+  .pains-link{margin-top:clamp(22px,3vw,30px)}
+  .pains-link a{display:inline-flex;align-items:center;gap:7px;font-size:13.6px;font-weight:700;letter-spacing:-0.02em;color:var(--wine);padding-bottom:3px;border-bottom:1px solid rgba(59,29,26,.28);transition:color .2s,border-color .2s}
+  .pains-link a:hover{color:var(--orange-d);border-color:var(--orange)}
+  .off .shift{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line-2);font-size:12.5px;line-height:1.62;word-break:keep-all}
+  .off .shift em{display:block;font-style:normal;font-size:9.4px;font-weight:800;letter-spacing:.12em;color:var(--orange-d);margin-bottom:4px}
+  .off .shift span{display:block;font-weight:700;color:var(--ink)}
 </style>
 </head>
 
@@ -709,7 +596,7 @@
         <svg class="rain" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M6 20 12 8M14 24 20 12M22 26 28 14" stroke="#fff" stroke-opacity=".65" stroke-width="2.2" stroke-linecap="round"/></svg>
         <figcaption class="cap">
           <b>조영균 | 주식회사 그로우레인 대표</b>
-          <span>광고에 5억을 태우고, 6년 뒤에야 법칙을 알았습니다</span>
+          <span>혼자 판단하지 않도록, 방향부터 함께 잡습니다</span>
         </figcaption>
       </figure>
     </div>
@@ -761,32 +648,7 @@
         <span>무엇을, 누구에게, 왜 팔아야 하는지 — 이 셋을 정하기 전에 나머지 일부터 시작했기 때문입니다.</span>
       </p>
 
-      <div class="bchain reveal d2">
-        <div>
-          <span class="k">TUITION</span>
-          <b>3년</b>
-          <p>모든 광고 채널을 다 돌려 본 시간</p>
-        </div>
-        <div>
-          <span class="k">TUITION</span>
-          <b>5억 원</b>
-          <p>광고비로 나간 돈. 제 통장에서 나갔습니다.</p>
-        </div>
-        <div>
-          <span class="k">LESSON</span>
-          <b>노출 ≠ 판매</b>
-          <p>조회수와 매출은 다른 숫자입니다</p>
-        </div>
-        <div>
-          <span class="k">LESSON</span>
-          <b>설득 없는 광고</b>
-          <p>고객의 마음을 모르면 돈만 태웁니다</p>
-        </div>
-      </div>
-      <p class="bchain-note reveal d3">3년 동안, 있는 광고 채널은 다 돌렸습니다. 그렇게 남은 건 두 줄이었습니다.</p>
-      <div class="tags chan reveal d3">
-        <span>검색광고</span><span>페이스북</span><span>인스타그램</span><span>연예인 광고</span><span>영상 광고</span><span>잡지</span><span>라디오</span><span>홈쇼핑</span><span>카페 바이럴</span><span>네이버 쇼핑</span><span>카카오</span><span>구글</span><span>오프라인</span>
-      </div>
+      <p class="pains-link reveal d3"><a href="#story">그 셋을 어디서 배웠는지, 먼저 말씀드리겠습니다 <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
@@ -906,14 +768,14 @@
     <div class="wrap">
       <div class="sec-head reveal"><span class="num">03</span><i class="dash" aria-hidden="true"></i><span class="lab">숫자로 보기</span></div>
       <h2 class="sec-title reveal">숫자로 말씀드립니다.<br><span class="thin">확인된 것만 적었습니다.</span></h2>
-      <p class="sec-sub reveal d1">제가 직접 만든 결과, 함께한 대표님들의 결과, 그리고 값비싸게 배운 수업료입니다. <b>확인되지 않은 수치는 쓰지 않았습니다.</b></p>
+      <p class="sec-sub reveal d1">제가 직접 만든 결과와, 함께한 대표님들의 결과입니다. <b>확인되지 않은 수치는 쓰지 않았습니다.</b></p>
 
       <p class="blist-h reveal d1">제가 직접 만든 것</p>
       <div class="facts reveal d1">
         <article class="fact">
           <span class="n">3<small>만 개</small></span>
           <b>직접 판매한 제품</b>
-          <p>500만 원으로 시작했습니다. 사무실 하나, 재고 하나로 3만 개를 팔았습니다.</p>
+          <p>사무실 하나, 재고 하나로 시작해 3만 개를 팔았습니다.</p>
         </article>
         <article class="fact">
           <span class="n">4억<small>원+</small></span>
@@ -946,25 +808,6 @@
         </article>
       </div>
 
-      <p class="blist-h reveal d3">값비싸게 배운 수업료</p>
-      <div class="facts reveal d3">
-        <article class="fact accent">
-          <span class="n">5억<small>원</small></span>
-          <b>광고비로 잃은 돈</b>
-          <p>3년 동안 모든 채널에 썼습니다. 제 통장에서 나간 돈입니다.</p>
-        </article>
-        <article class="fact accent">
-          <span class="n">500<small>권</small></span>
-          <b>6년 동안 읽은 책</b>
-          <p>마케팅·뇌과학·심리학·행동경제학·철학. 그 뒤에 법칙이 보였습니다.</p>
-        </article>
-        <article class="fact accent">
-          <span class="n">2<small>가</small>지</span>
-          <b>남은 깨달음</b>
-          <p>노출은 판매가 아니고, 설득 없는 광고는 돈만 태웁니다.</p>
-        </article>
-      </div>
-
       <figure class="pf-quote reveal d3">
         <blockquote>“이 숫자들은 자랑이 아닙니다. 제가 어디서 넘어졌고, 무엇을 바꿔야 일어서는지 알려준 기록입니다.”</blockquote>
         <figcaption>조영균 · 주식회사 그로우레인 대표</figcaption>
@@ -989,6 +832,7 @@
             <li>누구에게 파는가</li>
             <li>왜 우리에게 사는가</li>
           </ul>
+          <p class="shift"><em>→ 그래서 달라지는 점</em><span>값을 깎지 않고 설명할 수 있게 됩니다.</span></p>
         </article>
         <article class="off reveal d2">
           <span class="n">02</span>
@@ -999,6 +843,7 @@
             <li>견적·제안 구조</li>
             <li>문의 → 계약 동선</li>
           </ul>
+          <p class="shift"><em>→ 그래서 달라지는 점</em><span>문의가 그냥 지나가지 않고 계약으로 이어집니다.</span></p>
         </article>
         <article class="off reveal d3">
           <span class="n">03</span>
@@ -1009,6 +854,7 @@
             <li>기록 · 정산</li>
             <li>운영 매뉴얼</li>
           </ul>
+          <p class="shift"><em>→ 그래서 달라지는 점</em><span>대표가 하루를 비워도 사업이 돌아갑니다.</span></p>
         </article>
       </div>
 
@@ -1019,86 +865,42 @@
     </div>
   </section>
 
-  <!-- ================= 05 GAINS ================= -->
-  <section class="sec" id="gains" style="background:var(--paper-2);border-top:1px solid var(--line)">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="num">05</span><i class="dash" aria-hidden="true"></i><span class="lab">달라지는 것</span></div>
-      <h2 class="sec-title reveal">결국 남는 것은,<br><span class="thin">혼자 판단하지 않게 되는 것입니다.</span></h2>
-      <p class="sec-sub reveal d1">거창한 말 대신, 함께한 뒤에 실제로 달라지는 것만 적었습니다.</p>
-
-      <div class="gains">
-        <article class="gain reveal d1">
-          <span class="g-k">01</span>
-          <b>무엇부터 할지 3가지가 정해집니다</b>
-          <p>오늘 뭘 해야 할지 막막하지 않게, 순서가 생깁니다.</p>
-        </article>
-        <article class="gain reveal d1">
-          <span class="g-k">02</span>
-          <b>값을 깎지 않고 설명할 수 있게 됩니다</b>
-          <p>견적에 근거가 생기면, 단가 경쟁에서 내려옵니다.</p>
-        </article>
-        <article class="gain reveal d2">
-          <span class="g-k">03</span>
-          <b>문의가 계약으로 이어집니다</b>
-          <p>믿을 이유와 순서가 있으면, 문의가 그냥 지나가지 않습니다.</p>
-        </article>
-        <article class="gain reveal d2">
-          <span class="g-k">04</span>
-          <b>대표가 하루 비워도 돌아갑니다</b>
-          <p>반복 업무가 구조로 남아, 몸이 없어도 굴러갑니다.</p>
-        </article>
-        <article class="gain reveal d3">
-          <span class="g-k">05</span>
-          <b>결정할 때 물어볼 사람이 생깁니다</b>
-          <p>혼자 결론 내리지 않아도 됩니다.</p>
-        </article>
-        <article class="gain reveal d3">
-          <span class="g-k">06</span>
-          <b>6개월 뒤 스스로 점검할 수 있습니다</b>
-          <p>제가 빠져도 대표님 손에 기준이 남습니다.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 06 FIT ================= -->
+  <!-- ================= 05 FIT ================= -->
   <section class="sec" id="fit">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="num">06</span><i class="dash" aria-hidden="true"></i><span class="lab">맞는 분</span></div>
+      <div class="sec-head reveal"><span class="num">05</span><i class="dash" aria-hidden="true"></i><span class="lab">맞는 분</span></div>
       <h2 class="sec-title reveal">모두에게 맞는 일은 아닙니다.<br><span class="thin">먼저 솔직하게 말씀드립니다.</span></h2>
-      <p class="sec-sub reveal d1"><b>외로운 강자 · 계속 자라려는 사람 · 스스로 배우려는 사람.</b> 셋 중 하나라도 빠지면 오래 가지 않습니다.</p>
+      <p class="sec-sub reveal d1">아래 두 칸만 보시면 됩니다. <b>어느 쪽에 가까운지</b>가 오래 갈지를 정합니다.</p>
 
       <div class="fit">
         <div class="fit-box fit-yes reveal d1">
-          <h3><span class="dot" aria-hidden="true"></span>그로우레인이 맞는 분</h3>
+          <h3><span class="dot" aria-hidden="true"></span>이런 분과 일합니다</h3>
           <p class="cap">혼자 버티고 있는 대표님께 맞습니다.</p>
           <ul>
-            <li><span class="m">✓</span><span>1인·중소 대표, 전문직, <b>초보 사장</b></span></li>
-            <li><span class="m">✓</span><span>한 번의 대박보다 <b>계속 자라려는</b> 분</span></li>
-            <li><span class="m">✓</span><span>다 해달라가 아니라 <b>같이 배우려는</b> 분</span></li>
-            <li><span class="m">✓</span><span><b>숫자와 사실</b>로 이야기해도 되는 분</span></li>
-            <li><span class="m">✓</span><span>결정은 결국 <b>본인이</b> 하시는 분</span></li>
+            <li><span class="m">✓</span><span>팔 것이 있는데, <b>어디서부터</b> 손대야 할지 모르는 분</span></li>
+            <li><span class="m">✓</span><span>지금 형편이 작아도 <b>숫자로 같이 보실</b> 분</span></li>
+            <li><span class="m">✓</span><span>결정은 본인이 하되, <b>혼자 결론 내리고 싶지 않은</b> 분</span></li>
+            <li><span class="m">✓</span><span>6개월 뒤에는 <b>저 없이 서고 싶은</b> 분</span></li>
           </ul>
         </div>
         <div class="fit-box fit-no reveal d2">
-          <h3><span class="dot" aria-hidden="true"></span>권하지 않는 경우</h3>
+          <h3><span class="dot" aria-hidden="true"></span>권하지 않는 분</h3>
           <p class="cap">미안하지만, 이럴 땐 다른 선택이 낫습니다.</p>
           <ul>
-            <li><span class="m">–</span><span><b>대신 다 해주길</b> 바라는 분</span></li>
-            <li><span class="m">–</span><span><b>한 번에 대박</b>을 원하시는 분</span></li>
-            <li><span class="m">–</span><span>배울 생각 없이 <b>맡기기만</b> 하려는 분</span></li>
-            <li><span class="m">–</span><span><b>광고만 돌리면</b> 된다고 보시는 분</span></li>
-            <li><span class="m">–</span><span>확인되지 않은 방법에 <b>큰돈</b>을 쓰시는 분</span></li>
+            <li><span class="m">–</span><span><b>대신 다 해 주길</b> 바라는 분</span></li>
+            <li><span class="m">–</span><span><b>한 번에 대박</b>만 기다리는 분</span></li>
+            <li><span class="m">–</span><span><b>광고만 돌리면</b> 된다고 보는 분</span></li>
+            <li><span class="m">–</span><span>확인되지 않은 방법에 <b>큰돈</b>을 쓰려는 분</span></li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= 07 PROCESS ================= -->
+  <!-- ================= 06 PROCESS ================= -->
   <section class="sec" id="process" style="background:var(--paper-2);border-top:1px solid var(--line);padding-bottom:0">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="num">07</span><i class="dash" aria-hidden="true"></i><span class="lab">진행 순서</span></div>
+      <div class="sec-head reveal"><span class="num">06</span><i class="dash" aria-hidden="true"></i><span class="lab">진행 순서</span></div>
       <h2 class="sec-title reveal">20분에서 시작해,<br><span class="thin">혼자 서는 것까지.</span></h2>
       <p class="sec-sub reveal d1">길게 끌지 않습니다. 1단계에서 판단하시고, 필요한 만큼만 가십니다.</p>
 
@@ -1135,10 +937,10 @@
     </div>
   </section>
 
-  <!-- ================= 08 FAQ ================= -->
+  <!-- ================= 07 FAQ ================= -->
   <section class="sec" id="faq" style="padding-top:clamp(38px,5.4vw,64px)">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="num">08</span><i class="dash" aria-hidden="true"></i><span class="lab">자주 묻는 질문</span></div>
+      <div class="sec-head reveal"><span class="num">07</span><i class="dash" aria-hidden="true"></i><span class="lab">자주 묻는 질문</span></div>
       <h2 class="sec-title reveal">물어보기 전에,<br><span class="thin">먼저 적어 두었습니다.</span></h2>
 
       <div class="accs" id="faqAcc">
@@ -1150,9 +952,9 @@
           </button>
           <div class="acc-body" id="q1">
             <div class="acc-inner"><div class="acc-pad">
-              <p class="punch"><span class="k">답</span>재고가 쌓여 잠 못 이뤄 본 사람입니다.</p>
-              <p class="acc-a">500만 원으로 시작해 재고를 안고 밤을 새웠고, 광고에 5억을 태운 뒤에야 두 가지를 깨달았습니다. 그래서 지금도 대표님이 하시는 말씀을 끝까지 듣습니다. 조언보다 먼저, 어디서 막혔는지를 확인합니다.</p>
-              <div class="tags"><span>직접 겪음</span><span>5억 수업료</span><span>먼저 듣기</span></div>
+              <p class="punch"><span class="k">답</span>조언보다 먼저, 끝까지 듣습니다.</p>
+              <p class="acc-a">대표님 말이 끝날 때까지 끊지 않습니다. 어디서 막혔는지, 무엇을 이미 해 보셨는지부터 확인합니다. 저도 같은 자리에 앉아 봤기 때문에, 해 보지도 않은 방법을 권하지는 않습니다. 답은 대표님 사업 안에 있고, 저는 그걸 꺼내는 일을 합니다.</p>
+              <div class="tags"><span>직접 겪음</span><span>먼저 듣기</span><span>해 본 것만</span></div>
             </div></div>
           </div>
         </div>
@@ -1166,8 +968,8 @@
           <div class="acc-body" id="q2">
             <div class="acc-inner"><div class="acc-pad">
               <p class="punch"><span class="k">답</span>만들고, 팔고, 서류를 넣어 받아낸 사람입니다.</p>
-              <p class="acc-a">500만 원으로 시작해 <b>3만 개를 팔았고</b>, 정책자금은 <b>6개 기관에서 4억 원</b>을 받아냈고, 광고에 5억을 태운 뒤 회생으로 5억 부채를 정리했습니다. 자세한 숫자는 위의 ‘숫자로 보기’에 그대로 적어 두었습니다.</p>
-              <div class="tags"><span>3만 개 판매</span><span>정책자금 4억</span><span>회생 경험</span></div>
+              <p class="acc-a">제품을 직접 기획해 팔았고, 견적서와 계약서를 직접 썼고, 정책자금 심사도 제가 넣어 통과했습니다. 잘된 일만이 아니라 잘못된 판단도 제 돈으로 겪었습니다. 구체적인 숫자는 위의 ‘숫자로 보기’에 그대로 적어 두었습니다.</p>
+              <div class="tags"><span>직접 판매</span><span>직접 서류</span><span>제 돈으로</span></div>
             </div></div>
           </div>
         </div>
@@ -1180,9 +982,9 @@
           </button>
           <div class="acc-body" id="q3">
             <div class="acc-inner"><div class="acc-pad">
-              <p class="punch"><span class="k">답</span>방향 세 가지, 오더 구조, 대표 없이 돌아가는 운영입니다.</p>
-              <p class="acc-a">상담이 끝나면 <b>무엇부터, 어떤 순서로, 얼마에</b>가 한 장으로 남습니다. 그다음은 그 순서대로 함께 실행합니다. 말로 끝나지 않고, 대표님 사업 안에서 문의와 계약으로 확인합니다.</p>
-              <div class="tags"><span>방향</span><span>오더 구조</span><span>운영</span></div>
+              <p class="punch"><span class="k">답</span>한 장, 그리고 그 순서대로 남는 것들입니다.</p>
+              <p class="acc-a">상담이 끝나면 무엇을 누구에게 얼마에 팔지 적은 한 장이 남습니다. 이어서 문의를 계약으로 넘기는 순서와, 대표님이 직접 고칠 수 있는 운영 문서가 남습니다. 말로 끝내지 않고, 그 셋이 대표님 손에 쥐어질 때까지 함께합니다.</p>
+              <div class="tags"><span>방향 한 장</span><span>계약 순서</span><span>운영 문서</span></div>
             </div></div>
           </div>
         </div>
@@ -1250,11 +1052,11 @@
     </div>
   </section>
 
-  <!-- ================= 09 CONTACT ================= -->
+  <!-- ================= 08 CONTACT ================= -->
   <section class="sec contact" id="contact">
     <div class="wrap contact-grid">
       <div>
-        <div class="sec-head"><span class="num">09</span><i class="dash" aria-hidden="true"></i><span class="lab">상담 신청</span></div>
+        <div class="sec-head"><span class="num">08</span><i class="dash" aria-hidden="true"></i><span class="lab">상담 신청</span></div>
         <h2>20분이면, 무엇부터 바꿀지 알 수 있습니다.</h2>
         <p class="lede">아무나 받지 않습니다. 혼자 버티는 대표님, 스스로 배우려는 분과 이야기합니다. 지금 상황을 짧게 적어 주세요.</p>
         <ul class="c-list">
@@ -1613,40 +1415,6 @@
       form.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   }
-  /* proof photo lightbox */
-  var lb = document.getElementById('lb');
-  var lbImg = document.getElementById('lbImg');
-  var lbCap = document.getElementById('lbCap');
-  var lbBack = null;
-  function closeLb() {
-    if (!lb || lb.hidden) return;
-    lb.hidden = true;
-    document.body.classList.remove('lb-open');
-    if (lbBack) { lbBack.focus({ preventScroll: true }); lbBack = null; }
-  }
-  if (lb && lbImg) {
-    Array.prototype.forEach.call(document.querySelectorAll('.shot'), function (btn) {
-      btn.addEventListener('click', function () {
-        var img = btn.querySelector('img');
-        if (!img) return;
-        lbImg.src = img.getAttribute('src');
-        lbImg.alt = img.getAttribute('alt') || '';
-        if (lbCap) lbCap.textContent = btn.getAttribute('data-caption') || '';
-        lb.hidden = false;
-        document.body.classList.add('lb-open');
-        lbBack = btn;
-        var x = lb.querySelector('.lb-x');
-        if (x) x.focus({ preventScroll: true });
-      });
-    });
-    lb.addEventListener('click', function (e) {
-      if (e.target === lb || (e.target.classList && e.target.classList.contains('lb-x'))) closeLb();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' || e.key === 'Esc') closeLb();
-    });
-  }
-
 })();
 </script>
 </body>
