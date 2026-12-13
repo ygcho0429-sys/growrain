@@ -310,38 +310,77 @@
   .mg-stats b{display:block;font-size:clamp(.95rem,1.75vw,1.16rem);font-weight:800;letter-spacing:-0.045em;color:#fff;line-height:1.25;font-feature-settings:"tnum";white-space:nowrap}
   .mg-stats span{display:block;margin-top:4px;font-size:11.5px;line-height:1.5;color:rgba(250,248,245,.55)}
 
-  /* ---------- value proof: before → turn → after ---------- */
+  /* ---------- value proof: photo-first before → turn → after ---------- */
   .ev-wrap{margin-top:clamp(26px,3.6vw,38px)}
   .ev-legend{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:10.2px;font-weight:800;letter-spacing:.13em;color:var(--muted-2);background:var(--white);border:1px solid var(--line);border-radius:99px;padding:8px 15px}
   .ev-legend b{color:var(--orange-d)}
   .ev-legend i{font-style:normal;color:var(--line-2);font-weight:700}
-  .ev{border-top:1px solid var(--line-2);padding:clamp(22px,3vw,32px) 0}
+  .ev{
+    display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+    gap:clamp(20px,3.2vw,40px);align-items:start;
+    border-top:1px solid var(--line-2);padding:clamp(24px,3.2vw,36px) 0;
+  }
   .ev:last-of-type{border-bottom:1px solid var(--line-2)}
-  .ev-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:clamp(14px,2vw,18px)}
+  .ev-shot{margin:0;min-width:0}
+  .shot{
+    position:relative;display:block;width:100%;max-width:100%;padding:0;border:0;
+    background:var(--paper-2);border-radius:8px;overflow:hidden;cursor:zoom-in;isolation:isolate;
+    box-shadow:0 34px 62px -52px rgba(27,24,21,.95);
+    transition:box-shadow .3s ease;
+  }
+  .shot:hover{box-shadow:0 44px 70px -50px rgba(27,24,21,1)}
+  .shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .shot:hover img{transform:scale(1.04)}
+  .shot::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(14,11,9,0) 50%,rgba(14,11,9,.45) 100%);opacity:0;transition:opacity .3s ease}
+  .shot:hover::after,.shot:focus-visible::after{opacity:1}
+  .shot-zoom{
+    position:absolute;right:11px;bottom:11px;z-index:2;display:inline-flex;align-items:center;gap:6px;
+    font-size:10.5px;font-weight:800;letter-spacing:.03em;color:#fff;line-height:1;
+    background:rgba(27,24,21,.66);padding:8px 11px;border-radius:99px;
+    opacity:0;transform:translateY(5px);transition:opacity .26s ease,transform .26s ease;
+  }
+  .shot:hover .shot-zoom,.shot:focus-visible .shot-zoom{opacity:1;transform:none}
+  .ev-shot figcaption{margin-top:10px;font-size:11.6px;line-height:1.62;color:var(--muted-2);letter-spacing:-0.005em;word-break:keep-all}
+  .ev-shot figcaption b{color:var(--muted);font-weight:700}
+  .ev-body{min-width:0}
+  .ev-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
   .ev-no{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--orange-d);font-feature-settings:"tnum"}
   .ev-cat{font-size:10.4px;font-weight:700;letter-spacing:-0.01em;color:var(--wine);background:rgba(59,29,26,.055);padding:4px 9px;border-radius:3px}
-  .ev h3{flex:1 1 100%;margin-top:2px;font-size:clamp(1.06rem,2.2vw,1.26rem);font-weight:800;letter-spacing:-0.04em;line-height:1.45;color:var(--ink);word-break:keep-all}
-  .flow{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1.06fr) 26px minmax(0,1.14fr);align-items:stretch}
-  .fl{display:flex;flex-direction:column;min-width:0;border-radius:6px;padding:clamp(14px,1.9vw,18px)}
-  .fl .lab{display:block;font-size:8.6px;font-weight:800;letter-spacing:.16em;margin-bottom:7px}
-  .fl .t{display:block;font-size:clamp(13.2px,1.62vw,14.2px);font-weight:800;letter-spacing:-0.025em;line-height:1.5;word-break:keep-all}
-  .fl p{margin-top:6px;font-size:12.5px;line-height:1.66;word-break:keep-all}
-  .fl-before{background:var(--paper-2)}
-  .fl-before .lab{color:var(--muted-2)}
-  .fl-before .t{color:var(--muted-2);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(107,98,88,.5)}
-  .fl-before p{color:var(--muted-2)}
-  .fl-turn{background:var(--white);border:1px solid var(--line-2);box-shadow:inset 2px 0 0 var(--orange)}
-  .fl-turn .lab{color:var(--orange-d)}
-  .fl-turn .t{color:var(--ink)}
-  .fl-turn p{color:var(--muted)}
-  .fl-after{background:var(--wine);color:#fff}
-  .fl-after .lab{color:#F4A574}
-  .fl-after .t{color:#fff}
-  .fl-after p{color:rgba(255,255,255,.76)}
-  .fl-arw{display:flex;align-items:center;justify-content:center;font-size:16px;color:rgba(193,68,15,.5)}
-  .ev-why{margin-top:11px;display:flex;gap:8px;align-items:baseline;font-size:12.6px;line-height:1.7;color:var(--muted);word-break:keep-all}
+  .ev-body h3{margin-top:11px;font-size:clamp(1.1rem,2.3vw,1.34rem);font-weight:800;letter-spacing:-0.042em;line-height:1.42;color:var(--ink);word-break:keep-all}
+  .steps3{position:relative;margin-top:15px;padding-left:20px}
+  .steps3::before{content:"";position:absolute;left:4px;top:14px;bottom:14px;width:1px;background:var(--line-2)}
+  .steps3 li{position:relative;padding:9px 0}
+  .steps3 li::before{content:"";position:absolute;left:-20px;top:15px;width:9px;height:9px;border-radius:99px;background:var(--paper);border:1.5px solid var(--line-2)}
+  .steps3 .lab{display:block;font-size:8.8px;font-weight:800;letter-spacing:.16em;color:var(--muted-2);margin-bottom:4px}
+  .steps3 b{display:block;font-size:clamp(13.6px,1.7vw,14.6px);font-weight:800;letter-spacing:-0.03em;line-height:1.5;color:var(--ink);word-break:keep-all}
+  .steps3 p{margin-top:3px;font-size:12.6px;line-height:1.64;color:var(--muted);word-break:keep-all}
+  .s-before b{color:var(--muted-2);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(107,98,88,.45)}
+  .s-before p{color:var(--muted-2)}
+  .steps3 .s-turn::before{border-color:var(--orange);background:var(--orange)}
+  .s-turn .lab{color:var(--orange-d)}
+  .s-after .lab{color:var(--orange-d)}
+  .ev-why{margin-top:13px;padding-top:12px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:baseline;font-size:12.4px;line-height:1.7;color:var(--muted);word-break:keep-all}
   .ev-why b{flex:0 0 auto;font-size:8.6px;font-weight:800;letter-spacing:.14em;color:#fff;background:var(--ink);padding:3px 6px;border-radius:3px;transform:translateY(-1px)}
   .ev-close{margin-top:clamp(20px,2.8vw,28px);padding:clamp(16px,2.2vw,20px) clamp(16px,2.2vw,22px);background:var(--white);border:1px solid var(--line);border-left:2px solid var(--orange);border-radius:var(--r);font-size:clamp(13.8px,1.85vw,15px);line-height:1.75;font-weight:700;letter-spacing:-0.02em;color:var(--ink-2);word-break:keep-all}
+
+  /* ---------- lightbox ---------- */
+  .lb{position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);background:rgba(12,9,7,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .lb[hidden]{display:none}
+  .lb figure{margin:0;width:100%;max-width:min(1180px,100%)}
+  .lb img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;border-radius:6px;background:#0E0B09}
+  .lb figcaption{margin-top:12px;font-size:12.4px;line-height:1.6;color:rgba(250,248,245,.82);text-align:center;word-break:keep-all}
+  .lb-x{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:99px;border:1px solid rgba(250,248,245,.32);background:rgba(27,24,21,.55);color:#fff;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s}
+  .lb-x:hover{background:rgba(27,24,21,.9);border-color:rgba(250,248,245,.6)}
+  body.lb-open{overflow:hidden}
+
+  @media (max-width:860px){
+    .ev{grid-template-columns:minmax(0,1fr);gap:15px}
+    .ev-body{padding-top:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .shot img,.shot::after,.shot-zoom{transition:none}
+    .shot:hover img{transform:none}
+  }
 
   /* ---------- compare ---------- */
   .cmp-wrap{margin-top:clamp(26px,3.6vw,40px)}
@@ -1029,93 +1068,78 @@
     <div class="wrap">
       <div class="sec-head reveal"><span class="num">05</span><i class="dash" aria-hidden="true"></i><span class="lab">가치 입증</span></div>
       <h2 class="sec-title reveal">기준을 바꾸니,<br><span class="thin">결과가 달라졌습니다.</span></h2>
-      <p class="sec-sub reveal d1">숫자를 앞세우지 않았습니다. <b>무엇을 바꿨고, 그 뒤에 무엇이 달라졌는지</b>만 적었습니다. 셋 다 지금도 제가 직접 돌리는 사업에서 확인한 것입니다.</p>
+      <p class="sec-sub reveal d1">설명보다 화면이 빠릅니다. <b>무엇을 바꿨고, 그 뒤에 무엇이 달라졌는지</b>를 사진으로 먼저 보여 드립니다.</p>
 
       <div class="ev-wrap reveal d1">
         <p class="ev-legend">BEFORE 기존 방식 <i aria-hidden="true">→</i> TURN 기준 전환 <i aria-hidden="true">→</i> <b>AFTER 달라진 결과</b></p>
 
         <article class="ev reveal d1">
-          <div class="ev-top">
-            <span class="ev-no">01</span>
-            <span class="ev-cat">포지셔닝 전환 · 마스터그린</span>
+          <figure class="ev-shot">
+            <button class="shot" type="button" data-caption="마스터그린 — 합격 못 하면 비용을 받지 않습니다">
+              <img src="proof-01-mastergreen.jpg" alt="마스터그린 홈페이지 첫 화면. 합격 못 하면 비용을 받지 않습니다. 20년, 10대 중 9대, 0원, 하루 3대" width="1680" height="945" loading="lazy" decoding="async">
+              <span class="shot-zoom" aria-hidden="true">크게 보기</span>
+            </button>
+            <figcaption><b>마스터그린</b> · 합격 못 하면 비용을 받지 않습니다 (mastergreencar.com)</figcaption>
+          </figure>
+          <div class="ev-body">
+            <div class="ev-top">
+              <span class="ev-no">01</span>
+              <span class="ev-cat">포지셔닝 전환 · 마스터그린</span>
+            </div>
             <h3>단순 검사 대행에서, 불합격 해결로</h3>
+            <ul class="steps3">
+              <li class="s-before"><span class="lab">BEFORE · 기존 방식</span><b>검사만 넘기는 대행</b><p>불합격이 나오면 그 뒤는 고객 몫이었습니다.</p></li>
+              <li class="s-turn"><span class="lab">TURN · 기준을 바꾼 전환점</span><b>합격까지 책임 · 하루 3대</b><p>합격 못 하면 1원도 받지 않습니다.</p></li>
+              <li class="s-after"><span class="lab">AFTER · 달라진 결과</span><b>신뢰로 찾아오는 문의</b><p>시작은 글 다섯 개, 지금도 그 글이 문의를 만듭니다.</p></li>
+            </ul>
+            <p class="ev-why"><b>WHY</b><span>다른 곳은 검사 가격을 말하고, 여기는 합격까지의 책임을 말합니다. 비교할 곳이 없어졌습니다.</span></p>
           </div>
-          <div class="flow">
-            <div class="fl fl-before">
-              <span class="lab">BEFORE · 기존 방식</span>
-              <b class="t">단순 검사 대행</b>
-              <p>검사만 넘겨주는 대행. 불합격이 나오면 그 뒤는 고객 몫이었습니다.</p>
-            </div>
-            <span class="fl-arw" aria-hidden="true">→</span>
-            <div class="fl fl-turn">
-              <span class="lab">TURN · 기준을 바꾼 전환점</span>
-              <b class="t">불합격 해결 · 하루 3대 · 실패 시 0원</b>
-              <p>검사 건수가 아니라 합격이라는 결과를 기준으로 옮겼습니다.</p>
-            </div>
-            <span class="fl-arw" aria-hidden="true">→</span>
-            <div class="fl fl-after">
-              <span class="lab">AFTER · 달라진 결과</span>
-              <b class="t">광고비 없이, 신뢰로 찾아오는 구조</b>
-              <p>시작은 글 다섯 개였고, 지금도 그 글이 문의를 만듭니다.</p>
-            </div>
-          </div>
-          <p class="ev-why"><b>WHY</b><span>비교할 곳이 없어졌기 때문입니다. 다른 곳은 검사 가격을 말하고, 여기는 합격까지의 책임을 말합니다.</span></p>
         </article>
 
         <article class="ev reveal d1">
-          <div class="ev-top">
-            <span class="ev-no">02</span>
-            <span class="ev-cat">단가 경쟁 탈출 · 현장 업종</span>
+          <figure class="ev-shot">
+            <button class="shot" type="button" data-caption="2024년 보일러 6대 세관 · 이상 펌프 2대 수리 현장">
+              <img src="proof-02-field.jpg" alt="보일러 버너 앞에서 계기반을 확인하는 설비 세관 작업 현장" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="shot-zoom" aria-hidden="true">크게 보기</span>
+            </button>
+            <figcaption><b>현장 사진</b> · 2024년 보일러 6대 세관 · 이상 펌프 2대 수리</figcaption>
+          </figure>
+          <div class="ev-body">
+            <div class="ev-top">
+              <span class="ev-no">02</span>
+              <span class="ev-cat">단가 경쟁 탈출 · 현장 업종</span>
+            </div>
             <h3>싸게 많이에서, 가치를 알아보는 고객에게</h3>
+            <ul class="steps3">
+              <li class="s-before"><span class="lab">BEFORE · 기존 방식</span><b>싸게 많이</b><p>단가가 기준이 되면 남는 것도, 값을 알아주는 손님도 없습니다.</p></li>
+              <li class="s-turn"><span class="lab">TURN · 기준을 바꾼 전환점</span><b>가족 기준 · 만족 원칙</b><p>가족이 쓰는 설비와 같은 기준으로 일했습니다.</p></li>
+              <li class="s-after"><span class="lab">AFTER · 달라진 결과</span><b>값을 알아보는 고객</b><p>가격 흥정 대신 기준이 남았습니다.</p></li>
+            </ul>
+            <p class="ev-why"><b>WHY</b><span>싸게 하는 곳은 계속 싸게 해야 하지만, 기준을 말하는 곳은 그 기준을 알아보는 손님과 만납니다.</span></p>
           </div>
-          <div class="flow">
-            <div class="fl fl-before">
-              <span class="lab">BEFORE · 기존 방식</span>
-              <b class="t">싸게 많이</b>
-              <p>단가가 기준이 되면 남는 것도 없고, 값을 알아주는 손님부터 떠납니다.</p>
-            </div>
-            <span class="fl-arw" aria-hidden="true">→</span>
-            <div class="fl fl-turn">
-              <span class="lab">TURN · 기준을 바꾼 전환점</span>
-              <b class="t">가족 기준 · 만족 원칙</b>
-              <p>가족이 쓰는 설비와 같은 기준으로 일하고, 만족을 드릴 수 없으면 시작하지 않았습니다.</p>
-            </div>
-            <span class="fl-arw" aria-hidden="true">→</span>
-            <div class="fl fl-after">
-              <span class="lab">AFTER · 달라진 결과</span>
-              <b class="t">가격 흥정 대신, 가치를 알아보는 고객</b>
-              <p>단가보다 기준이 오래 남았습니다. 같은 일을 해도 남는 것이 달라졌습니다.</p>
-            </div>
-          </div>
-          <p class="ev-why"><b>WHY</b><span>싸게 하는 곳은 계속 싸게 해야 하지만, 기준을 말하는 곳은 그 기준을 알아보는 손님과 만납니다.</span></p>
         </article>
 
         <article class="ev reveal d1">
-          <div class="ev-top">
-            <span class="ev-no">03</span>
-            <span class="ev-cat">자산 축적 · 그로우레인</span>
+          <figure class="ev-shot">
+            <button class="shot" type="button" data-caption="유튜브 @jamesjjo — 구독자 2.84천 · 영상 43개">
+              <img src="proof-03-jamesjjo.jpg" alt="제임스쪼 유튜브 채널. 구독자 2.84천명, 동영상 43개" width="1511" height="850" loading="lazy" decoding="async">
+              <span class="shot-zoom" aria-hidden="true">크게 보기</span>
+            </button>
+            <figcaption><b>유튜브</b> · @jamesjjo — 구독자 2.84천 · 영상 43개</figcaption>
+          </figure>
+          <div class="ev-body">
+            <div class="ev-top">
+              <span class="ev-no">03</span>
+              <span class="ev-cat">자산 축적 · 그로우레인</span>
+            </div>
             <h3>끄면 사라지는 홍보에서, 남는 구조로</h3>
+            <ul class="steps3">
+              <li class="s-before"><span class="lab">BEFORE · 기존 방식</span><b>계약이 끝나면 사라지는 홍보</b><p>광고를 끄면 문의도 멈춥니다.</p></li>
+              <li class="s-turn"><span class="lab">TURN · 기준을 바꾼 전환점</span><b>대표님 명의의 웹·콘텐츠·AI</b><p>계정·도메인·소스까지 처음부터 대표님 명의로.</p></li>
+              <li class="s-after"><span class="lab">AFTER · 달라진 결과</span><b>시간이 갈수록 쌓이는 자산</b><p>제가 빠져도 돌아갑니다.</p></li>
+            </ul>
+            <p class="ev-why"><b>WHY</b><span>지출은 끄면 끝나지만, 자산은 쌓이면 남습니다.</span></p>
           </div>
-          <div class="flow">
-            <div class="fl fl-before">
-              <span class="lab">BEFORE · 기존 방식</span>
-              <b class="t">계약이 끝나면 사라지는 홍보</b>
-              <p>광고를 끄면 문의도 멈춥니다. 대행을 반복할수록 남는 것은 영수증뿐입니다.</p>
-            </div>
-            <span class="fl-arw" aria-hidden="true">→</span>
-            <div class="fl fl-turn">
-              <span class="lab">TURN · 기준을 바꾼 전환점</span>
-              <b class="t">대표님 소유의 웹·콘텐츠·AI 실무 시스템</b>
-              <p>계정과 도메인, 소스까지 처음부터 대표님 명의로 만듭니다.</p>
-            </div>
-            <span class="fl-arw" aria-hidden="true">→</span>
-            <div class="fl fl-after">
-              <span class="lab">AFTER · 달라진 결과</span>
-              <b class="t">시간이 갈수록 쌓이는 자산</b>
-              <p>남은 구조가 다음 문의를 계속 만듭니다. 제가 빠져도 돌아갑니다.</p>
-            </div>
-          </div>
-          <p class="ev-why"><b>WHY</b><span>지출은 끄면 끝나지만, 자산은 쌓이면 남습니다. 대행을 반복하면 비용이 되고, 구조를 세우면 자산이 됩니다.</span></p>
         </article>
 
         <p class="ev-close">세 증거의 공통점은 하나입니다. 광고를 더 산 게 아니라, 기준을 바꾸고 그 기준이 남는 구조를 만들었습니다.</p>
@@ -1498,6 +1522,14 @@
   </div>
 </footer>
 
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <button class="lb-x" type="button" aria-label="닫기">✕</button>
+  <figure>
+    <img id="lbImg" src="proof-01-mastergreen.jpg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>
+
 <noscript><style>.acc-body{grid-template-rows:1fr}</style></noscript>
 
 <script>
@@ -1696,6 +1728,40 @@
       form.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   }
+  /* proof photo lightbox */
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var lbBack = null;
+  function closeLb() {
+    if (!lb || lb.hidden) return;
+    lb.hidden = true;
+    document.body.classList.remove('lb-open');
+    if (lbBack) { lbBack.focus({ preventScroll: true }); lbBack = null; }
+  }
+  if (lb && lbImg) {
+    Array.prototype.forEach.call(document.querySelectorAll('.shot'), function (btn) {
+      btn.addEventListener('click', function () {
+        var img = btn.querySelector('img');
+        if (!img) return;
+        lbImg.src = img.getAttribute('src');
+        lbImg.alt = img.getAttribute('alt') || '';
+        if (lbCap) lbCap.textContent = btn.getAttribute('data-caption') || '';
+        lb.hidden = false;
+        document.body.classList.add('lb-open');
+        lbBack = btn;
+        var x = lb.querySelector('.lb-x');
+        if (x) x.focus({ preventScroll: true });
+      });
+    });
+    lb.addEventListener('click', function (e) {
+      if (e.target === lb || (e.target.classList && e.target.classList.contains('lb-x'))) closeLb();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' || e.key === 'Esc') closeLb();
+    });
+  }
+
 })();
 </script>
 </body>
