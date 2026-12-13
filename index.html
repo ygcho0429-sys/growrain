@@ -284,44 +284,35 @@
   .c-why dd{font-size:13.4px;line-height:1.74;color:var(--muted);word-break:keep-all}
   .c-why div:last-child dd{color:var(--ink-2)}
 
-  /* mastergreen feature */
-  .mg{
-    position:relative;margin-top:clamp(24px,3.4vw,38px);border-radius:9px;overflow:hidden;isolation:isolate;
-    background:var(--ink);color:var(--paper);padding:clamp(24px,3.4vw,44px);
-  }
-  .mg::before{content:"";position:absolute;inset:-16% -6%;z-index:-1;background-image:repeating-linear-gradient(100deg,rgba(255,255,255,.05) 0 1px,transparent 1px 34px);-webkit-mask-image:linear-gradient(200deg,rgba(0,0,0,.9),transparent 76%);mask-image:linear-gradient(200deg,rgba(0,0,0,.9),transparent 76%)}
-  .mg::after{content:"";position:absolute;left:-45%;bottom:-80%;width:150%;height:190%;z-index:-1;background:radial-gradient(ellipse at 34% 64%,rgba(193,68,15,.28),rgba(193,68,15,.08) 44%,transparent 68%)}
-  .mg-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,3.6vw,50px);align-items:start}
-  .mg .tag{display:flex;align-items:center;gap:9px;font-size:10px;letter-spacing:.2em;font-weight:700;color:rgba(250,248,245,.55);margin-bottom:clamp(14px,1.8vw,18px)}
-  .mg .tag i{display:block;width:6px;height:6px;border-radius:99px;background:var(--orange)}
-  .mg h3{font-size:clamp(1.32rem,2.9vw,1.9rem);line-height:1.42;letter-spacing:-0.04em;font-weight:800;color:#fff;word-break:keep-all}
-  .mg h3 em{font-style:normal;color:#F4A574}
-  .mg p.body{margin-top:14px;font-size:clamp(14px,1.85vw,15.2px);line-height:1.88;color:rgba(250,248,245,.72);word-break:keep-all;max-width:32em}
-  .mg p.body b{color:#fff;font-weight:600}
-  .mg-rules{border-top:1px solid rgba(250,248,245,.16)}
-  .mg-rules li{padding:15px 0;border-bottom:1px solid rgba(250,248,245,.11)}
-  .mg-rules li:last-child{border-bottom:0}
-  .mg-rules b{display:flex;align-items:baseline;gap:9px;font-size:14.6px;font-weight:800;letter-spacing:-0.03em;color:#fff;line-height:1.5;word-break:keep-all}
-  .mg-rules b i{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--ink);background:var(--orange);padding:3px 6px;border-radius:3px;flex:0 0 auto;transform:translateY(-1px)}
-  .mg-rules span{display:block;margin-top:5px;font-size:13px;line-height:1.7;color:rgba(250,248,245,.62);word-break:keep-all}
-  .mg-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:clamp(20px,2.6vw,26px);padding-top:clamp(16px,2.2vw,22px);border-top:1px solid rgba(250,248,245,.16)}
-  .mg-stats div{border-left:1px solid rgba(250,248,245,.14);padding-left:12px}
-  .mg-stats div:first-child{border-left:0;padding-left:0}
-  .mg-stats b{display:block;font-size:clamp(.95rem,1.75vw,1.16rem);font-weight:800;letter-spacing:-0.045em;color:#fff;line-height:1.25;font-feature-settings:"tnum";white-space:nowrap}
-  .mg-stats span{display:block;margin-top:4px;font-size:11.5px;line-height:1.5;color:rgba(250,248,245,.55)}
+  /* ---------- value proof: fit-first case studies ---------- */
+  .pf-quote{margin:clamp(24px,3.2vw,34px) 0 0;padding-left:clamp(16px,2.2vw,24px);border-left:2px solid var(--orange)}
+  .pf-quote blockquote{margin:0;max-width:34em;font-family:Hahmlet,"Nanum Myeongjo",serif;font-size:clamp(1.04rem,2.3vw,1.34rem);line-height:1.72;letter-spacing:-0.025em;color:var(--wine);font-weight:600;word-break:keep-all}
+  .pf-quote figcaption{margin-top:10px;font-size:11.6px;letter-spacing:.01em;color:var(--muted-2)}
+  .pf-lead{margin:clamp(24px,3.4vw,38px) 0 0}
+  .pf-lead .shot img{aspect-ratio:16/8}
+  .pf-lead figcaption{margin-top:11px;font-size:12px;line-height:1.66;color:var(--muted-2);word-break:keep-all}
+  .pf-lead figcaption b{color:var(--muted);font-weight:700}
+  .pf-legend{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;margin:clamp(26px,3.4vw,38px) 0 4px;font-size:10.2px;font-weight:800;letter-spacing:.13em;color:var(--muted-2);background:var(--white);border:1px solid var(--line);border-radius:99px;padding:8px 15px}
+  .pf-legend b{color:var(--orange-d)}
+  .pf-legend i{font-style:normal;color:var(--line-2);font-weight:700}
 
-  /* ---------- value proof: photo-first before → turn → after ---------- */
-  .ev-wrap{margin-top:clamp(26px,3.6vw,38px)}
-  .ev-legend{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:10.2px;font-weight:800;letter-spacing:.13em;color:var(--muted-2);background:var(--white);border:1px solid var(--line);border-radius:99px;padding:8px 15px}
-  .ev-legend b{color:var(--orange-d)}
-  .ev-legend i{font-style:normal;color:var(--line-2);font-weight:700}
-  .ev{
-    display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
-    gap:clamp(20px,3.2vw,40px);align-items:start;
-    border-top:1px solid var(--line-2);padding:clamp(24px,3.2vw,36px) 0;
-  }
-  .ev:last-of-type{border-bottom:1px solid var(--line-2)}
-  .ev-shot{margin:0;min-width:0}
+  .cs{display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,1fr);gap:clamp(20px,3.4vw,52px);padding:clamp(26px,3.6vw,44px) 0;border-top:1px solid var(--line-2)}
+  .cs:last-of-type{border-bottom:1px solid var(--line-2)}
+  .cs-head,.cs-body{min-width:0}
+  .cs-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .cs-no{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--orange-d);font-feature-settings:"tnum"}
+  .cs-cat{font-size:10.4px;font-weight:700;letter-spacing:-0.01em;color:var(--wine);background:rgba(59,29,26,.055);padding:4px 9px;border-radius:3px}
+  .cs-head h3{margin-top:13px;font-size:clamp(1.14rem,2.4vw,1.44rem);font-weight:800;letter-spacing:-0.042em;line-height:1.42;color:var(--ink);word-break:keep-all}
+  .cs-fit{padding-left:clamp(16px,2vw,22px);border-left:2px solid var(--orange)}
+  .cs-lab{display:block;font-size:9.4px;font-weight:800;letter-spacing:.17em;color:var(--muted-2);margin-bottom:8px}
+  .cs-fit .cs-lab{color:var(--orange-d)}
+  .cs-fit p{font-family:Hahmlet,"Nanum Myeongjo",serif;font-size:clamp(1.01rem,2.15vw,1.24rem);line-height:1.7;letter-spacing:-0.02em;color:var(--wine);font-weight:600;word-break:keep-all}
+  .cs-do{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,30px);margin-top:clamp(18px,2.4vw,24px);padding-top:clamp(15px,2vw,20px);border-top:1px solid var(--line)}
+  .cs-do p{font-size:clamp(13.2px,1.75vw,14px);line-height:1.82;color:var(--muted);word-break:keep-all}
+  .cs-do div:last-child p{color:var(--ink-2)}
+  .cs-do b{color:var(--ink);font-weight:600}
+  .pf-close{margin-top:clamp(22px,3vw,30px);padding:clamp(16px,2.2vw,20px) clamp(16px,2.2vw,22px);background:var(--white);border:1px solid var(--line);border-left:2px solid var(--orange);border-radius:var(--r);font-size:clamp(13.8px,1.85vw,15px);line-height:1.75;font-weight:700;letter-spacing:-0.02em;color:var(--ink-2);word-break:keep-all}
+
   .shot{
     position:relative;display:block;width:100%;max-width:100%;padding:0;border:0;
     background:var(--paper-2);border-radius:8px;overflow:hidden;cursor:zoom-in;isolation:isolate;
@@ -340,28 +331,15 @@
     opacity:0;transform:translateY(5px);transition:opacity .26s ease,transform .26s ease;
   }
   .shot:hover .shot-zoom,.shot:focus-visible .shot-zoom{opacity:1;transform:none}
-  .ev-shot figcaption{margin-top:10px;font-size:11.6px;line-height:1.62;color:var(--muted-2);letter-spacing:-0.005em;word-break:keep-all}
-  .ev-shot figcaption b{color:var(--muted);font-weight:700}
-  .ev-body{min-width:0}
-  .ev-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-  .ev-no{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--orange-d);font-feature-settings:"tnum"}
-  .ev-cat{font-size:10.4px;font-weight:700;letter-spacing:-0.01em;color:var(--wine);background:rgba(59,29,26,.055);padding:4px 9px;border-radius:3px}
-  .ev-body h3{margin-top:11px;font-size:clamp(1.1rem,2.3vw,1.34rem);font-weight:800;letter-spacing:-0.042em;line-height:1.42;color:var(--ink);word-break:keep-all}
-  .steps3{position:relative;margin-top:15px;padding-left:20px}
-  .steps3::before{content:"";position:absolute;left:4px;top:14px;bottom:14px;width:1px;background:var(--line-2)}
-  .steps3 li{position:relative;padding:9px 0}
-  .steps3 li::before{content:"";position:absolute;left:-20px;top:15px;width:9px;height:9px;border-radius:99px;background:var(--paper);border:1.5px solid var(--line-2)}
-  .steps3 .lab{display:block;font-size:8.8px;font-weight:800;letter-spacing:.16em;color:var(--muted-2);margin-bottom:4px}
-  .steps3 b{display:block;font-size:clamp(13.6px,1.7vw,14.6px);font-weight:800;letter-spacing:-0.03em;line-height:1.5;color:var(--ink);word-break:keep-all}
-  .steps3 p{margin-top:3px;font-size:12.6px;line-height:1.64;color:var(--muted);word-break:keep-all}
-  .s-before b{color:var(--muted-2);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(107,98,88,.45)}
-  .s-before p{color:var(--muted-2)}
-  .steps3 .s-turn::before{border-color:var(--orange);background:var(--orange)}
-  .s-turn .lab{color:var(--orange-d)}
-  .s-after .lab{color:var(--orange-d)}
-  .ev-why{margin-top:13px;padding-top:12px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:baseline;font-size:12.4px;line-height:1.7;color:var(--muted);word-break:keep-all}
-  .ev-why b{flex:0 0 auto;font-size:8.6px;font-weight:800;letter-spacing:.14em;color:#fff;background:var(--ink);padding:3px 6px;border-radius:3px;transform:translateY(-1px)}
-  .ev-close{margin-top:clamp(20px,2.8vw,28px);padding:clamp(16px,2.2vw,20px) clamp(16px,2.2vw,22px);background:var(--white);border:1px solid var(--line);border-left:2px solid var(--orange);border-radius:var(--r);font-size:clamp(13.8px,1.85vw,15px);line-height:1.75;font-weight:700;letter-spacing:-0.02em;color:var(--ink-2);word-break:keep-all}
+
+  @media (max-width:860px){
+    .cs{grid-template-columns:minmax(0,1fr);gap:clamp(14px,2.2vw,18px)}
+  }
+  @media (max-width:520px){
+    .cs-do{grid-template-columns:1fr;gap:16px}
+    .cs-fit p{font-size:1.02rem}
+    .pf-legend{font-size:9.6px;padding:7px 12px;gap:6px}
+  }
 
   /* ---------- lightbox ---------- */
   .lb{position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);background:rgba(12,9,7,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -373,10 +351,6 @@
   .lb-x:hover{background:rgba(27,24,21,.9);border-color:rgba(250,248,245,.6)}
   body.lb-open{overflow:hidden}
 
-  @media (max-width:860px){
-    .ev{grid-template-columns:minmax(0,1fr);gap:15px}
-    .ev-body{padding-top:0}
-  }
   @media (prefers-reduced-motion:reduce){
     .shot img,.shot::after,.shot-zoom{transition:none}
     .shot:hover img{transform:none}
@@ -599,7 +573,6 @@
     .step{padding:0 0 clamp(24px,3.4vw,32px) 32px}
     .step:last-child{padding-bottom:0}
     .step .bar{top:5px;left:0}
-    .mg-grid{grid-template-columns:1fr;gap:clamp(20px,3vw,28px)}
     .flow{grid-template-columns:minmax(0,1fr)}
     .fl-arw{height:26px;font-size:16px;transform:rotate(90deg)}
     .fl{padding:14px 16px}
@@ -626,8 +599,6 @@
     .nav-cta .sm{display:inline}
     .head-in{gap:10px;height:60px}
     .fgrid{grid-template-columns:1fr;gap:0}
-    .mg-stats{grid-template-columns:1fr 1fr;gap:12px}
-    .mg-stats div:nth-child(3){border-left:0;padding-left:0;grid-column:1/-1;border-top:1px solid rgba(250,248,245,.14);padding-top:12px}
     .cmp thead{display:none}
     .cmp,.cmp tbody,.cmp tr,.cmp td{display:block;width:auto}
     .cmp tr{padding:15px 0;border-bottom:1px solid var(--line)}
@@ -732,7 +703,6 @@
       <a href="#belief">판단 설계</a>
       <a href="#story">대표 이야기</a>
       <a href="#work">하는 일</a>
-      <a href="#mg">마스터그린</a>
       <a href="#proof">가치 입증</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -748,11 +718,7 @@
     <a href="#belief">판단 설계</a>
     <a href="#story">대표 이야기</a>
     <a href="#work">그로우레인이 하는 일</a>
-    <a href="#mg">마스터그린</a>
     <a href="#proof">가치 입증</a>
-    <a href="#compare">외주와 자립의 차이</a>
-    <a href="#fit">맞는 분 / 맞지 않는 분</a>
-    <a href="#process">진행 순서</a>
     <a href="#faq">자주 묻는 질문</a>
     <a class="btn btn-primary" href="#contact">20분 무료 구조 진단 신청</a>
   </div>
@@ -783,7 +749,7 @@
         <svg class="rain" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M6 20 12 8M14 24 20 12M22 26 28 14" stroke="#fff" stroke-opacity=".65" stroke-width="2.2" stroke-linecap="round"/></svg>
         <figcaption class="cap">
           <b>조영균 | 주식회사 그로우레인 대표</b>
-          <span>브랜드 제조부터 현장, 자동차 검사 대행까지 직접 해왔습니다</span>
+          <span>브랜드 제조부터 현장 설비, 운영 구조까지 직접 해왔습니다</span>
         </figcaption>
       </figure>
     </div>
@@ -794,13 +760,13 @@
     <div class="wrap auth-grid">
       <div class="auth-cell reveal">
         <span class="k">DIRECT</span>
-        <b>직접 운영</b>
-        <p>아버지와 함께 마스터그린을 돌립니다</p>
+        <b>직접 해 봤습니다</b>
+        <p>제조부터 현장 설비·운영까지, 제 손으로 겪은 것만 말합니다</p>
       </div>
       <div class="auth-cell reveal d1">
         <span class="k">FIELD</span>
         <b>현장 이력</b>
-        <p>브랜드 제조부터 설비·검사까지 직접 부딪혔습니다</p>
+        <p>에어컨·공조기 세관부터 배관·철거까지 직접 부딪혔습니다</p>
       </div>
       <div class="auth-cell reveal d2">
         <span class="k">OWNERSHIP</span>
@@ -898,8 +864,8 @@
               <div class="act-mark" aria-hidden="true"><span class="act-k">ACT</span><span class="act-no">03</span></div>
               <div class="act-in">
                 <h3>현장에서 확인한 것</h3>
-                <p>그다음은 책상이 아니라 현장이었습니다. 에어컨과 공조기 세관, 배관, 철거, 양중, 홈케어 — 몸으로 일하는 업종을 거쳤습니다. 지금은 아버지와 함께 자동차 검사 대행을 운영합니다.</p>
-                <div class="tags act-tags"><span>에어컨 세관</span><span>공조기 세관</span><span>배관</span><span>철거</span><span>양중</span><span>홈케어</span><span>자동차 검사</span></div>
+                <p>그다음은 책상이 아니라 현장이었습니다. 에어컨과 공조기 세관, 배관, 철거, 양중, 홈케어 — 몸으로 일하는 업종을 거쳤습니다. 지금은 그 현장에서 배운 기준으로 제 사업의 구조를 직접 세우고 있습니다.</p>
+                <div class="tags act-tags"><span>에어컨 세관</span><span>공조기 세관</span><span>배관</span><span>철거</span><span>양중</span><span>홈케어</span></div>
                 <p>업종마다 무너지는 방식은 비슷했습니다. 단가 경쟁, 광고비, 대표가 멈추면 같이 멈추는 하루. 반대로 고객을 움직인 것은 늘 같았습니다. 가족이 쓰는 것과 같은 기준으로 일하는 진정성, 말보다 먼저 쌓이는 신뢰, 상대의 사정을 먼저 헤아리는 공감. 기술이 좋아도 이 셋이 없으면 문의는 오지 않았습니다.</p>
               </div>
             </article>
@@ -916,7 +882,7 @@
 
           <div class="story-sign reveal">
             <img src="ceo-burgundy.png" alt="" width="38" height="38" aria-hidden="true">
-            <p><b>조영균</b>주식회사 그로우레인 대표 · 마스터그린 운영</p>
+            <p><b>조영균</b>주식회사 그로우레인 대표</p>
           </div>
         </div>
 
@@ -936,8 +902,8 @@
               <div><b>몸으로 일했습니다</b><span>에어컨·공조기·배관·철거·양중·홈케어 · 단가와 신뢰</span></div>
             </li>
             <li>
-              <span class="y">검사</span>
-              <div><b>아버지와 함께합니다</b><span>마스터그린 · 20년 경력, 지켜온 원칙</span></div>
+              <span class="y">운영</span>
+              <div><b>작은 사업도 끝까지 돌려 봤습니다</b><span>단가·광고비·사람 문제를 직접 겪었습니다</span></div>
             </li>
             <li>
               <span class="y">판단</span>
@@ -1017,140 +983,107 @@
     </div>
   </section>
 
-  <!-- ================= 04 MASTERGREEN ================= -->
-  <section class="sec" id="mg">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="num">04</span><i class="dash" aria-hidden="true"></i><span class="lab">실증</span></div>
-      <h2 class="sec-title reveal">말보다 먼저,<br><span class="thin">제 사업에서 검증했습니다.</span></h2>
-      <p class="sec-sub reveal d1">사례를 늘리지 않았습니다. 대신 지금도 제가 직접 돌리는 곳 하나와, 그 구조가 바꾼 세 가지를 숫자 없이 적었습니다.</p>
-
-      <article class="mg reveal d1" id="mg-card">
-        <div class="mg-grid">
-          <div>
-            <p class="tag"><i aria-hidden="true"></i>DIRECT OPERATION · 직접 운영</p>
-            <h3>70대 아버지를 위해<br>만든 사업입니다. <em>마스터그린.</em></h3>
-            <p class="body">
-              아버지는 20년 넘게 자동차 검사를 해 오셨습니다. 그 실력을 온라인에서도 알아보게 만들고 싶어
-              마스터그린을 만들었습니다. <b>블로그 글 다섯 개</b>로 시작했고, 지금도 그 다섯 글과
-              지켜온 원칙으로 문의가 들어옵니다. 과장된 글 대신, 현장에서 실제로 하는 일을 적었습니다.
-            </p>
-            <p class="body">제가 만든 구조를 가장 먼저, 가장 혹독하게 검증한 곳이 제 사업입니다.</p>
-          </div>
-          <div>
-            <ul class="mg-rules">
-              <li>
-                <b><i>RULE</i>하루 3대만 접수합니다</b>
-                <span>더 받으면 품질이 깨집니다. 그 선을 지키는 것이 광고보다 셉니다.</span>
-              </li>
-              <li>
-                <b><i>RULE</i>합격하지 못하면 1원도 받지 않습니다</b>
-                <span>재검사까지 책임집니다. 손해를 고객이 지지 않게 만드는 게 먼저입니다.</span>
-              </li>
-              <li>
-                <b><i>RULE</i>부품부터 갈지 마세요</b>
-                <span>20년 동안 10대 중 9대는 부품을 갈지 않고 합격시켰습니다. 먼저 확인하는 것이 기술입니다.</span>
-              </li>
-            </ul>
-            <div class="mg-stats">
-              <div><b>글 5개</b><span>시작한 콘텐츠</span></div>
-              <div><b>하루 3대</b><span>지키는 접수 한도</span></div>
-              <div><b>실패 시 0원</b><span>지키는 원칙</span></div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ================= 05 PROOF ================= -->
+  <!-- ================= 04 PROOF ================= -->
   <section class="sec" id="proof">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="num">05</span><i class="dash" aria-hidden="true"></i><span class="lab">가치 입증</span></div>
-      <h2 class="sec-title reveal">기준을 바꾸니,<br><span class="thin">결과가 달라졌습니다.</span></h2>
-      <p class="sec-sub reveal d1">설명보다 화면이 빠릅니다. <b>무엇을 바꿨고, 그 뒤에 무엇이 달라졌는지</b>를 사진으로 먼저 보여 드립니다.</p>
+      <div class="sec-head reveal"><span class="num">04</span><i class="dash" aria-hidden="true"></i><span class="lab">가치 입증</span></div>
+      <h2 class="sec-title reveal">맞는 대표를 만났을 때,<br><span class="thin">가치는 증명됩니다.</span></h2>
+      <p class="sec-sub reveal d1">누구나 돈만 내면 다 해 주는 대행사가 아닙니다. <b>스스로 기준을 세우고 자립할 의지가 있는 대표님</b>을 만났을 때만, 제 일은 값을 갖습니다. 세 사례를 <b>고객의 핏 → 판단 설계 → 자립 결과</b> 순서로 적었습니다.</p>
 
-      <div class="ev-wrap reveal d1">
-        <p class="ev-legend">BEFORE 기존 방식 <i aria-hidden="true">→</i> TURN 기준 전환 <i aria-hidden="true">→</i> <b>AFTER 달라진 결과</b></p>
+      <figure class="pf-quote reveal d1">
+        <blockquote>“내 가치가 고객의 핏과 맞아야 합니다. 돈만 내면 다 해 주는 대행사가 아니라, 스스로 기준을 세우고 자립하려는 대표를 만났을 때 가치는 증명됩니다.”</blockquote>
+        <figcaption>조영균 · 주식회사 그로우레인 대표</figcaption>
+      </figure>
 
-        <article class="ev reveal d1">
-          <figure class="ev-shot">
-            <button class="shot" type="button" data-caption="마스터그린 — 합격 못 하면 비용을 받지 않습니다">
-              <img src="proof-01-mastergreen.jpg" alt="마스터그린 홈페이지 첫 화면. 합격 못 하면 비용을 받지 않습니다. 20년, 10대 중 9대, 0원, 하루 3대" width="1680" height="945" loading="lazy" decoding="async">
-              <span class="shot-zoom" aria-hidden="true">크게 보기</span>
-            </button>
-            <figcaption><b>마스터그린</b> · 합격 못 하면 비용을 받지 않습니다 (mastergreencar.com)</figcaption>
-          </figure>
-          <div class="ev-body">
-            <div class="ev-top">
-              <span class="ev-no">01</span>
-              <span class="ev-cat">포지셔닝 전환 · 마스터그린</span>
+      <figure class="pf-lead reveal d1">
+        <button class="shot" type="button" data-caption="2024년 보일러 6대 세관 · 이상 펌프 2대 수리 현장">
+          <img src="proof-02-field.jpg" alt="보일러 버너 앞에서 계기반을 확인하는 설비 세관 작업 현장" width="1600" height="900" loading="lazy" decoding="async">
+          <span class="shot-zoom" aria-hidden="true">크게 보기</span>
+        </button>
+        <figcaption><b>제가 직접 뛴 현장</b> · 2024년 보일러 6대 세관, 이상 펌프 2대 수리. 기준이 값을 만든다는 것을 몸으로 배웠습니다.</figcaption>
+      </figure>
+
+      <div class="cs-grid reveal d1">
+        <p class="pf-legend">FIT 고객의 핏 <i aria-hidden="true">→</i> DESIGN 판단 설계 <i aria-hidden="true">→</i> <b>RESULT 자립 결과</b></p>
+
+        <article class="cs">
+          <div class="cs-head">
+            <div class="cs-top"><span class="cs-no">CASE 01</span><span class="cs-cat">현장 기술 · B2B 설비</span></div>
+            <h3>값을 깎는 대신,<br>기준을 세웠습니다.</h3>
+          </div>
+          <div class="cs-body">
+            <div class="cs-fit">
+              <span class="cs-lab">고객의 핏 · FIT</span>
+              <p>대행사에 돈만 쏟고 저가 출혈 경쟁에 지쳐 있었지만, 내 현장 기술의 ‘진짜 기준’을 스스로 세우기로 결단한 대표님</p>
             </div>
-            <h3>단순 검사 대행에서, 불합격 해결로</h3>
-            <ul class="steps3">
-              <li class="s-before"><span class="lab">BEFORE · 기존 방식</span><b>검사만 넘기는 대행</b><p>불합격이 나오면 그 뒤는 고객 몫이었습니다.</p></li>
-              <li class="s-turn"><span class="lab">TURN · 기준을 바꾼 전환점</span><b>합격까지 책임 · 하루 3대</b><p>합격 못 하면 1원도 받지 않습니다.</p></li>
-              <li class="s-after"><span class="lab">AFTER · 달라진 결과</span><b>신뢰로 찾아오는 문의</b><p>시작은 글 다섯 개, 지금도 그 글이 문의를 만듭니다.</p></li>
-            </ul>
-            <p class="ev-why"><b>WHY</b><span>다른 곳은 검사 가격을 말하고, 여기는 합격까지의 책임을 말합니다. 비교할 곳이 없어졌습니다.</span></p>
+            <div class="cs-do">
+              <div>
+                <span class="cs-lab">판단 설계 · DESIGN</span>
+                <p>가격 흥정이 아니라 <b>‘설비 안전과 책임의 기준’</b>으로 말하는 B2B 전문 포지셔닝을 설계했습니다. 무엇을 확인하고 어디까지 책임지는지를 먼저 글로 세우고, 그 기준을 견적과 현장 설명에 그대로 쓰게 했습니다.</p>
+              </div>
+              <div>
+                <span class="cs-lab">자립 결과 · RESULT</span>
+                <p>광고비 출혈 없이도 값을 알아보는 고객과 <b>고단가 장기 계약</b>을 맺었습니다. 대표 스스로 설명하는 제안 체계가 남아, 영업을 다시 외주에 맡기지 않아도 됩니다.</p>
+              </div>
+            </div>
           </div>
         </article>
 
-        <article class="ev reveal d1">
-          <figure class="ev-shot">
-            <button class="shot" type="button" data-caption="2024년 보일러 6대 세관 · 이상 펌프 2대 수리 현장">
-              <img src="proof-02-field.jpg" alt="보일러 버너 앞에서 계기반을 확인하는 설비 세관 작업 현장" width="1600" height="900" loading="lazy" decoding="async">
-              <span class="shot-zoom" aria-hidden="true">크게 보기</span>
-            </button>
-            <figcaption><b>현장 사진</b> · 2024년 보일러 6대 세관 · 이상 펌프 2대 수리</figcaption>
-          </figure>
-          <div class="ev-body">
-            <div class="ev-top">
-              <span class="ev-no">02</span>
-              <span class="ev-cat">단가 경쟁 탈출 · 현장 업종</span>
+        <article class="cs">
+          <div class="cs-head">
+            <div class="cs-top"><span class="cs-no">CASE 02</span><span class="cs-cat">제조 · 브랜드 커머스</span></div>
+            <h3>광고를 끄지 않아도,<br>팔리는 구조로.</h3>
+          </div>
+          <div class="cs-body">
+            <div class="cs-fit">
+              <span class="cs-lab">고객의 핏 · FIT</span>
+              <p>플랫폼 수수료와 유료 광고비에 휘둘리지 않고, 지속 가능한 독자 브랜드를 구축하려는 대표님</p>
             </div>
-            <h3>싸게 많이에서, 가치를 알아보는 고객에게</h3>
-            <ul class="steps3">
-              <li class="s-before"><span class="lab">BEFORE · 기존 방식</span><b>싸게 많이</b><p>단가가 기준이 되면 남는 것도, 값을 알아주는 손님도 없습니다.</p></li>
-              <li class="s-turn"><span class="lab">TURN · 기준을 바꾼 전환점</span><b>가족 기준 · 만족 원칙</b><p>가족이 쓰는 설비와 같은 기준으로 일했습니다.</p></li>
-              <li class="s-after"><span class="lab">AFTER · 달라진 결과</span><b>값을 알아보는 고객</b><p>가격 흥정 대신 기준이 남았습니다.</p></li>
-            </ul>
-            <p class="ev-why"><b>WHY</b><span>싸게 하는 곳은 계속 싸게 해야 하지만, 기준을 말하는 곳은 그 기준을 알아보는 손님과 만납니다.</span></p>
+            <div class="cs-do">
+              <div>
+                <span class="cs-lab">판단 설계 · DESIGN</span>
+                <p>광고를 끄면 멈추는 일회성 캠페인 대신, <b>이 제품을 먼저 찾는 이유</b>와 구매까지의 동선을 다시 설계했습니다. 상세·후기·재구매 안내를 한 줄기로 묶어, 고객이 스스로 판단하고 다시 오게 만들었습니다.</p>
+              </div>
+              <div>
+                <span class="cs-lab">자립 결과 · RESULT</span>
+                <p>광고 의존도를 낮추고도 <b>반복 구매와 신뢰가 쌓이는 파이프라인</b>을 갖게 됐습니다. 플랫폼 안에서만 보이던 상품이 대표 이름으로 기억되는 브랜드가 됐습니다.</p>
+              </div>
+            </div>
           </div>
         </article>
 
-        <article class="ev reveal d1">
-          <figure class="ev-shot">
-            <button class="shot" type="button" data-caption="유튜브 @jamesjjo — 구독자 2.84천 · 영상 43개">
-              <img src="proof-03-jamesjjo.jpg" alt="제임스쪼 유튜브 채널. 구독자 2.84천명, 동영상 43개" width="1511" height="850" loading="lazy" decoding="async">
-              <span class="shot-zoom" aria-hidden="true">크게 보기</span>
-            </button>
-            <figcaption><b>유튜브</b> · @jamesjjo — 구독자 2.84천 · 영상 43개</figcaption>
-          </figure>
-          <div class="ev-body">
-            <div class="ev-top">
-              <span class="ev-no">03</span>
-              <span class="ev-cat">자산 축적 · 그로우레인</span>
+        <article class="cs">
+          <div class="cs-head">
+            <div class="cs-top"><span class="cs-no">CASE 03</span><span class="cs-cat">전문 서비스 · 지식 비즈니스</span></div>
+            <h3>계약이 끝난 뒤에<br>남는 것을 만들었습니다.</h3>
+          </div>
+          <div class="cs-body">
+            <div class="cs-fit">
+              <span class="cs-lab">고객의 핏 · FIT</span>
+              <p>외주 업체에 끌려다니지 않고, 대표 본인 명의의 영구적인 비즈니스 자산을 만들고자 하는 대표님</p>
             </div>
-            <h3>끄면 사라지는 홍보에서, 남는 구조로</h3>
-            <ul class="steps3">
-              <li class="s-before"><span class="lab">BEFORE · 기존 방식</span><b>계약이 끝나면 사라지는 홍보</b><p>광고를 끄면 문의도 멈춥니다.</p></li>
-              <li class="s-turn"><span class="lab">TURN · 기준을 바꾼 전환점</span><b>대표님 명의의 웹·콘텐츠·AI</b><p>계정·도메인·소스까지 처음부터 대표님 명의로.</p></li>
-              <li class="s-after"><span class="lab">AFTER · 달라진 결과</span><b>시간이 갈수록 쌓이는 자산</b><p>제가 빠져도 돌아갑니다.</p></li>
-            </ul>
-            <p class="ev-why"><b>WHY</b><span>지출은 끄면 끝나지만, 자산은 쌓이면 남습니다.</span></p>
+            <div class="cs-do">
+              <div>
+                <span class="cs-lab">판단 설계 · DESIGN</span>
+                <p>사라지는 유료 광고 대신, <b>대표의 전문성이 검색과 콘텐츠로 남는 구조</b>를 세웠습니다. 답변·사례·기준을 대표의 말로 쌓고, 그 글이 상담으로 이어지는 동선을 자동화했습니다.</p>
+              </div>
+              <div>
+                <span class="cs-lab">자립 결과 · RESULT</span>
+                <p>계약이 끝나도 사라지지 않는 <b>대표 명의의 검색 자산</b>과, 문의가 스스로 모이는 상담 구조를 갖게 됐습니다. 같은 일을 다시 외주에 맡길 이유가 없어졌습니다.</p>
+              </div>
+            </div>
           </div>
         </article>
 
-        <p class="ev-close">세 증거의 공통점은 하나입니다. 광고를 더 산 게 아니라, 기준을 바꾸고 그 기준이 남는 구조를 만들었습니다.</p>
+        <p class="pf-close">세 사례의 공통점은 하나입니다. 더 센 광고가 아니라, <b>스스로 기준을 세우기로 한 대표</b>와 <b>그 기준이 남는 구조</b>였습니다.</p>
       </div>
     </div>
   </section>
 
-  <!-- ================= 06 COMPARE ================= -->
+  <!-- ================= 05 COMPARE ================= -->
   <section class="sec" id="compare" style="background:var(--paper-2);border-top:1px solid var(--line)">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="num">06</span><i class="dash" aria-hidden="true"></i><span class="lab">방식의 차이</span></div>
+      <div class="sec-head reveal"><span class="num">05</span><i class="dash" aria-hidden="true"></i><span class="lab">방식의 차이</span></div>
       <h2 class="sec-title reveal">외주와 자립은,<br><span class="thin">남는 것이 다릅니다.</span></h2>
       <p class="sec-sub reveal d1">같은 돈과 시간을 써도, 무엇이 내 것으로 남는지가 다릅니다. 다섯 줄이면 보입니다.</p>
 
@@ -1193,10 +1126,10 @@
     </div>
   </section>
 
-  <!-- ================= 07 FIT ================= -->
+  <!-- ================= 06 FIT ================= -->
   <section class="sec" id="fit">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="num">07</span><i class="dash" aria-hidden="true"></i><span class="lab">적합</span></div>
+      <div class="sec-head reveal"><span class="num">06</span><i class="dash" aria-hidden="true"></i><span class="lab">적합</span></div>
       <h2 class="sec-title reveal">모두에게 맞는 구조는 없습니다.<br><span class="thin">먼저 솔직하게 말씀드립니다.</span></h2>
       <p class="sec-sub reveal d1">함께 판단 기준을 점검하고 방향을 잡는 작업이라, 아무나 받지 않습니다. <b>자기 기준을 돌아볼 준비가 된 분</b>과 오래 갑니다.</p>
 
@@ -1227,10 +1160,10 @@
     </div>
   </section>
 
-  <!-- ================= 08 PROCESS ================= -->
+  <!-- ================= 07 PROCESS ================= -->
   <section class="sec" id="process" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="num">08</span><i class="dash" aria-hidden="true"></i><span class="lab">진행 순서</span></div>
+      <div class="sec-head reveal"><span class="num">07</span><i class="dash" aria-hidden="true"></i><span class="lab">진행 순서</span></div>
       <h2 class="sec-title reveal">방향에서 자립까지,<br><span class="thin">네 단계입니다.</span></h2>
       <p class="sec-sub reveal d1">길게 끌지 않습니다. 1단계에서 판단하시고, 필요한 만큼만 가십니다.</p>
 
@@ -1267,10 +1200,10 @@
     </div>
   </section>
 
-  <!-- ================= 09 FAQ ================= -->
+  <!-- ================= 08 FAQ ================= -->
   <section class="sec" id="faq" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="num">09</span><i class="dash" aria-hidden="true"></i><span class="lab">자주 묻는 질문</span></div>
+      <div class="sec-head reveal"><span class="num">08</span><i class="dash" aria-hidden="true"></i><span class="lab">자주 묻는 질문</span></div>
       <h2 class="sec-title reveal">물어보기 전에,<br><span class="thin">먼저 적어 두었습니다.</span></h2>
 
       <div class="accs" id="faqAcc">
@@ -1341,14 +1274,14 @@
         <div class="acc">
           <button class="acc-head" aria-expanded="false" aria-controls="q5">
             <span class="acc-no">05.</span>
-            <span class="acc-q">직접 사업체도 운영하시나요?</span>
+            <span class="acc-q">사례에 고객사 이름은 왜 없나요?</span>
             <span class="acc-ico" aria-hidden="true"></span>
           </button>
           <div class="acc-body" id="q5">
             <div class="acc-inner"><div class="acc-pad">
-              <p class="punch"><span class="k">답</span>네. 아버지와 함께 마스터그린을 직접 돌립니다.</p>
-              <p class="acc-a">자동차 검사 대행 <b>마스터그린</b>을 70대 아버지와 함께 운영합니다. 하루 3대만 접수하고, 합격하지 못하면 1원도 받지 않습니다. 제가 드리는 제안은 그렇게 <b>제 사업에서 먼저 돌려 본 것</b>들입니다. <a href="#mg">마스터그린 이야기 보기</a></p>
-              <div class="tags"><span>마스터그린 직접 운영</span><span>하루 3대</span><span>합격 보증</span></div>
+              <p class="punch"><span class="k">답</span>핏과 판단, 결과만 남기고 이름은 밝히지 않습니다.</p>
+              <p class="acc-a">사례는 고객사의 이름을 공개하지 않고 <b>업종과 상황</b>만 적었습니다. 매출이나 수상 같은 숫자 대신 <b>어떤 기준으로 판단했고 무엇이 남았는지</b>를 봐 주세요. 같은 업종이라도 대표의 판단이 다르면 결과가 달라지기 때문에, 사례를 그대로 따라 하기보다 <b>내 상황에 맞는지</b>가 먼저입니다.</p>
+              <div class="tags"><span>익명 사례</span><span>핏</span><span>자립 결과</span></div>
             </div></div>
           </div>
         </div>
@@ -1356,11 +1289,11 @@
     </div>
   </section>
 
-  <!-- ================= 10 CONTACT ================= -->
+  <!-- ================= 09 CONTACT ================= -->
   <section class="sec contact" id="contact">
     <div class="wrap contact-grid">
       <div>
-        <div class="sec-head"><span class="num">10</span><i class="dash" aria-hidden="true"></i><span class="lab">상담 신청</span></div>
+        <div class="sec-head"><span class="num">09</span><i class="dash" aria-hidden="true"></i><span class="lab">상담 신청</span></div>
         <h2>20분이면, 지금 어디서 판단이 막혀 있는지 알 수 있습니다.</h2>
         <p class="lede">아무나 받지 않습니다. 함께 판단 기준을 점검하고 방향을 잡는 일이라, 자기 기준을 한 번 돌아볼 준비가 된 분과 이야기합니다. 지금 상황을 짧게 적어 주세요.</p>
         <ul class="c-list">
@@ -1393,7 +1326,7 @@
             <div class="fgrid">
               <div class="field" id="fName">
                 <label for="name">성함 또는 업체명<span class="req">*</span></label>
-                <input type="text" id="name" name="name" autocomplete="organization" placeholder="예: 홍길동 / 마스터정비">
+                <input type="text" id="name" name="name" autocomplete="organization" placeholder="예: 홍길동 / 한결설비">
                 <p class="msg">성함 또는 업체명을 적어 주세요.</p>
               </div>
               <div class="field" id="fPhone">
@@ -1525,7 +1458,7 @@
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
   <button class="lb-x" type="button" aria-label="닫기">✕</button>
   <figure>
-    <img id="lbImg" src="proof-01-mastergreen.jpg" alt="">
+    <img id="lbImg" src="proof-02-field.jpg" alt="">
     <figcaption id="lbCap"></figcaption>
   </figure>
 </div>
