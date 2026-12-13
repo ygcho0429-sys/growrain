@@ -383,6 +383,32 @@
     .voices{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     .voice-say{grid-column:1 / -1}
   }
+  .pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px);margin-top:clamp(24px,3.4vw,36px)}
+  .pc{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden;min-width:0}
+  .pc-shot{border-radius:0;box-shadow:none}
+  .pc-shot img{aspect-ratio:4/3.4;object-position:50% 35%}
+  .pc-body{display:flex;flex-direction:column;gap:10px;padding:clamp(16px,2vw,20px);flex:1}
+  .pc-tag{align-self:flex-start;font-size:10.6px;font-weight:700;color:var(--wine);background:rgba(59,29,26,.055);padding:4px 9px;border-radius:3px}
+  .pc h3{font-size:clamp(1.2rem,2.3vw,1.45rem);font-weight:800;letter-spacing:-0.045em;line-height:1.32;color:var(--ink);word-break:keep-all}
+  .pc-ev{display:flex;align-items:center;gap:11px;margin-top:auto;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);text-align:left;box-shadow:none}
+  .pc-ev img{flex:0 0 auto;width:58px;height:58px;aspect-ratio:1/1;object-fit:cover;object-position:50% 50%;border-radius:4px}
+  .pc-ev:hover img{transform:none}
+  .pc-ev-t{font-size:12.2px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+  .pc-ev-t b{display:block;font-size:9.8px;font-weight:800;letter-spacing:.14em;color:var(--orange-d);margin-bottom:2px}
+  .voices-2{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:stretch}
+  .voices-2 .shot-tall img{aspect-ratio:4/4.6}
+  @media (max-width:860px){
+    .pcs{grid-template-columns:minmax(0,1fr)}
+    .pc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+    .pc-shot img{height:100%;aspect-ratio:auto}
+    .voices-2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .voices-2 .voice-say{grid-column:auto}
+  }
+  @media (max-width:520px){
+    .pc{display:flex}
+    .pc-shot img{aspect-ratio:4/3.2}
+    .voices-2{grid-template-columns:minmax(0,1fr)}
+  }
   /* doubt-busting chain */
   .doubts{margin-top:clamp(30px,4vw,44px);padding:clamp(18px,2.4vw,24px);background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r)}
   .doubts-h{font-size:clamp(14.6px,1.9vw,16px);font-weight:800;letter-spacing:-0.03em;color:var(--ink);word-break:keep-all}
@@ -873,9 +899,54 @@
     <div class="wrap">
       <div class="sec-head reveal"><span class="num">01</span><i class="dash" aria-hidden="true"></i><span class="lab">가치 입증</span></div>
       <h2 class="sec-title reveal">말보다 먼저,<br><span class="thin">화면으로 보여 드립니다.</span></h2>
-      <p class="sec-sub reveal d1">함께한 대표님이 보낸 메시지, 제가 직접 돌리는 사업, 제 손으로 한 현장. <b>사진을 먼저 보시고, 설명은 그다음에 들으셔도 됩니다.</b></p>
+      <p class="sec-sub reveal d1">현장 사진, 그리고 그 뒤에 온 결과. <b>사진을 먼저 보시고, 설명은 그다음에 들으셔도 됩니다.</b></p>
 
-      <div class="voices reveal d1">
+      <div class="pcs">
+        <article class="pc reveal d1">
+          <button class="shot pc-shot" type="button" data-caption="보일러·기계설비 현장 — 함께한 대표님의 작업 사진">
+            <img src="proof-06-boiler.jpg" alt="보일러 설비 함체 안에서 작업 중인 기사의 뒷모습" width="800" height="1066" loading="lazy" decoding="async">
+            <span class="shot-zoom" aria-hidden="true">크게 보기</span>
+          </button>
+          <div class="pc-body">
+            <span class="pc-tag">보일러 · 기계설비</span>
+            <h3>지난달 3건, 이번 달 1건.<br>두 달 사이 계약 4건</h3>
+            <button class="shot pc-ev" type="button" data-caption="고객 메시지 · 2024.08 — 이번 건까지 4건">
+              <img src="proof-05-chat-contract.jpg" alt="고객 대화 캡처. 지난주에 발주 하나 더 들어왔어요. 진짜 시키는 대로 하니까 되네요. 이번 건까지 4건이요." width="720" height="1050" loading="lazy" decoding="async">
+              <span class="pc-ev-t"><b>근거</b>“지난달 총 3건” “이번 건까지 4건이요.” 고객 대화, 2024.08</span>
+            </button>
+          </div>
+        </article>
+        <article class="pc reveal d1">
+          <button class="shot pc-shot" type="button" data-caption="에어컨 분해청소 현장 — 함께한 대표님의 작업 사진">
+            <img src="proof-07-aircon.jpg" alt="상가 천장형 에어컨에 세척 커버를 씌우는 기사. 얼굴과 간판은 가림" width="800" height="1066" loading="lazy" decoding="async">
+            <span class="shot-zoom" aria-hidden="true">크게 보기</span>
+          </button>
+          <div class="pc-body">
+            <span class="pc-tag">에어컨 분해청소 · 홈케어</span>
+            <h3>“그리고 3천<br>달성했습니다.”</h3>
+            <button class="shot pc-ev" type="button" data-caption="고객 메시지 — 그리고 3천 달성했습니다">
+              <img src="proof-08-aircon-chat.jpg" alt="고객 대화 캡처. 그리고 3천 달성했습니다." width="337" height="282" loading="lazy" decoding="async">
+              <span class="pc-ev-t"><b>근거</b>“그리고 3천 달성했습니다.” 고객 메시지</span>
+            </button>
+          </div>
+        </article>
+        <article class="pc reveal d1">
+          <button class="shot pc-shot" type="button" data-caption="마스터그린 — 제가 아버지와 직접 운영하는 자동차 검사 대행">
+            <img src="proof-01-mastergreen.jpg" alt="마스터그린 홈페이지 첫 화면. 합격 못 하면 비용을 받지 않습니다" width="1680" height="945" loading="lazy" decoding="async">
+            <span class="shot-zoom" aria-hidden="true">크게 보기</span>
+          </button>
+          <div class="pc-body">
+            <span class="pc-tag">자동차 검사 대행 · 직접 운영</span>
+            <h3>글 다섯 개로 시작해,<br>지금도 문의가 옵니다</h3>
+            <button class="shot pc-ev" type="button" data-caption="자동차종합검사 결과표 — 종합판정 적합 (개인정보 가림)">
+              <img src="proof-09-mg-pass.jpg" alt="자동차종합검사 결과표. 종합판정 적합. 개인정보는 가림" width="900" height="1291" loading="lazy" decoding="async">
+              <span class="pc-ev-t"><b>근거</b>불합격 차량의 재검사 결과표, 종합판정 적합</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="voices voices-2 reveal d1">
         <figure class="voice">
           <button class="shot shot-tall" type="button" data-caption="함께한 대표님의 메시지 · 2024년 8월 — 피드백대로 글을 올린 뒤 문의가 하루 4~6건">
             <img src="proof-04-chat-inquiry.jpg" alt="고객 대화 캡처. 최근 올린 글이 반응이 좋았던 것 같아요. 피드백 해주신 대로 적용하니 반응이 바로 오더라고요. 문의는 하루에 4~6 정도 들어오고 있고, 실제 결제 비중이 확실히 높아요." width="720" height="1037" loading="lazy" decoding="async">
@@ -883,96 +954,16 @@
           </button>
           <figcaption><b>고객 대화</b> · 2024.08 · 글 방향을 바꾼 뒤</figcaption>
         </figure>
-        <figure class="voice">
-          <button class="shot shot-tall" type="button" data-caption="함께한 대표님의 메시지 — 알려 준 순서대로 진행한 뒤 한 달 계약 4건">
-            <img src="proof-05-chat-contract.jpg" alt="고객 대화 캡처. 대표님 지난주에 발주 하나 더 들어왔어요. 진짜 시키는 대로 하니까 되네요. 이번 건까지 4건이요. 이번 계약은 890만 원인데 850만 원에 네고해 줬어요." width="720" height="1050" loading="lazy" decoding="async">
-            <span class="shot-zoom" aria-hidden="true">크게 보기</span>
-          </button>
-          <figcaption><b>고객 대화</b> · 순서대로 실행한 뒤</figcaption>
-        </figure>
         <div class="voice-say">
           <p class="vs-k">고객이 직접 보낸 말</p>
           <blockquote>“피드백 해주신 대로 적용하니<br>반응이 바로 오더라고요.”</blockquote>
           <blockquote>“문의는 하루에<br>4~6 정도 들어오고 있구요.”</blockquote>
           <blockquote>“진짜 시키는 대로 하니까 되네요.”</blockquote>
-          <p class="vs-note">개인정보 보호를 위해 이름과 사진은 가렸습니다. 대화 내용은 고치지 않았습니다.</p>
+          <p class="vs-note">업체명은 밝히지 않고, 얼굴·간판·이름은 가렸습니다. 대화 내용은 고치지 않았습니다.</p>
         </div>
       </div>
 
-      <div class="ev-wrap reveal d1">
-        <p class="ev-legend">BEFORE 기존 방식 <i aria-hidden="true">→</i> TURN 기준 전환 <i aria-hidden="true">→</i> <b>AFTER 달라진 결과</b></p>
-
-        <article class="ev reveal d1">
-          <figure class="ev-shot">
-            <button class="shot" type="button" data-caption="마스터그린 — 합격 못 하면 비용을 받지 않습니다">
-              <img src="proof-01-mastergreen.jpg" alt="마스터그린 홈페이지 첫 화면. 합격 못 하면 비용을 받지 않습니다. 20년, 10대 중 9대, 0원, 하루 3대" width="1680" height="945" loading="lazy" decoding="async">
-              <span class="shot-zoom" aria-hidden="true">크게 보기</span>
-            </button>
-            <figcaption><b>마스터그린</b> · 합격 못 하면 비용을 받지 않습니다 (mastergreencar.com)</figcaption>
-          </figure>
-          <div class="ev-body">
-            <div class="ev-top">
-              <span class="ev-no">01</span>
-              <span class="ev-cat">포지셔닝 전환 · 마스터그린</span>
-            </div>
-            <h3>단순 검사 대행에서, 불합격 해결로</h3>
-            <ul class="steps3">
-              <li class="s-before"><span class="lab">BEFORE · 기존 방식</span><b>검사만 넘기는 대행</b><p>불합격이 나오면 그 뒤는 고객 몫이었습니다.</p></li>
-              <li class="s-turn"><span class="lab">TURN · 기준을 바꾼 전환점</span><b>합격까지 책임 · 하루 3대</b><p>합격 못 하면 1원도 받지 않습니다.</p></li>
-              <li class="s-after"><span class="lab">AFTER · 달라진 결과</span><b>신뢰로 찾아오는 문의</b><p>시작은 글 다섯 개, 지금도 그 글이 문의를 만듭니다.</p></li>
-            </ul>
-            <p class="ev-why"><b>WHY</b><span>다른 곳은 검사 가격을 말하고, 여기는 합격까지의 책임을 말합니다. 비교할 곳이 없어졌습니다.</span></p>
-          </div>
-        </article>
-
-        <article class="ev reveal d1">
-          <figure class="ev-shot">
-            <button class="shot" type="button" data-caption="2024년 보일러 6대 세관 · 이상 펌프 2대 수리 현장">
-              <img src="proof-02-field.jpg" alt="보일러 버너 앞에서 계기반을 확인하는 설비 세관 작업 현장" width="1600" height="900" loading="lazy" decoding="async">
-              <span class="shot-zoom" aria-hidden="true">크게 보기</span>
-            </button>
-            <figcaption><b>현장 사진</b> · 2024년 보일러 6대 세관 · 이상 펌프 2대 수리</figcaption>
-          </figure>
-          <div class="ev-body">
-            <div class="ev-top">
-              <span class="ev-no">02</span>
-              <span class="ev-cat">단가 경쟁 탈출 · 현장 업종</span>
-            </div>
-            <h3>싸게 많이에서, 가치를 알아보는 고객에게</h3>
-            <ul class="steps3">
-              <li class="s-before"><span class="lab">BEFORE · 기존 방식</span><b>싸게 많이</b><p>단가가 기준이 되면 남는 것도, 값을 알아주는 손님도 없습니다.</p></li>
-              <li class="s-turn"><span class="lab">TURN · 기준을 바꾼 전환점</span><b>가족 기준 · 만족 원칙</b><p>가족이 쓰는 설비와 같은 기준으로 일했습니다.</p></li>
-              <li class="s-after"><span class="lab">AFTER · 달라진 결과</span><b>값을 알아보는 고객</b><p>가격 흥정 대신 기준이 남았습니다.</p></li>
-            </ul>
-            <p class="ev-why"><b>WHY</b><span>싸게 하는 곳은 계속 싸게 해야 하지만, 기준을 말하는 곳은 그 기준을 알아보는 손님과 만납니다.</span></p>
-          </div>
-        </article>
-
-        <article class="ev reveal d1">
-          <figure class="ev-shot">
-            <button class="shot" type="button" data-caption="유튜브 @jamesjjo — 구독자 2.84천 · 영상 43개">
-              <img src="proof-03-jamesjjo.jpg" alt="제임스쪼 유튜브 채널. 구독자 2.84천명, 동영상 43개" width="1511" height="850" loading="lazy" decoding="async">
-              <span class="shot-zoom" aria-hidden="true">크게 보기</span>
-            </button>
-            <figcaption><b>유튜브</b> · @jamesjjo — 구독자 2.84천 · 영상 43개</figcaption>
-          </figure>
-          <div class="ev-body">
-            <div class="ev-top">
-              <span class="ev-no">03</span>
-              <span class="ev-cat">자산 축적 · 그로우레인</span>
-            </div>
-            <h3>끄면 사라지는 홍보에서, 남는 구조로</h3>
-            <ul class="steps3">
-              <li class="s-before"><span class="lab">BEFORE · 기존 방식</span><b>계약이 끝나면 사라지는 홍보</b><p>광고를 끄면 문의도 멈춥니다.</p></li>
-              <li class="s-turn"><span class="lab">TURN · 기준을 바꾼 전환점</span><b>대표님 명의의 웹·콘텐츠·AI</b><p>계정·도메인·소스까지 처음부터 대표님 명의로.</p></li>
-              <li class="s-after"><span class="lab">AFTER · 달라진 결과</span><b>시간이 갈수록 쌓이는 자산</b><p>제가 빠져도 돌아갑니다.</p></li>
-            </ul>
-            <p class="ev-why"><b>WHY</b><span>지출은 끄면 끝나지만, 자산은 쌓이면 남습니다.</span></p>
-          </div>
-        </article>
-
-        <p class="ev-close">위 증거들의 공통점은 하나입니다. 광고를 더 산 게 아니라, 기준을 바꾸고 그 기준이 남는 구조를 만들었습니다.</p>
-      </div>
+      <p class="ev-close reveal">세 현장의 공통점은 하나입니다. 광고를 더 산 게 아니라, 기준을 바꾸고 그 기준이 남는 구조를 만들었습니다.</p>
 
       <nav class="doubts reveal" aria-label="자주 드는 의심">
         <p class="doubts-h">그래도 의심이 남는 게 당연합니다. 아래에서 하나씩 답합니다.</p>
