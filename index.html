@@ -369,6 +369,31 @@
   .ev-why b{flex:0 0 auto;font-size:8.6px;font-weight:800;letter-spacing:.14em;color:#fff;background:var(--ink);padding:3px 6px;border-radius:3px;transform:translateY(-1px)}
   .ev-close{margin-top:clamp(20px,2.8vw,28px);padding:clamp(16px,2.2vw,20px) clamp(16px,2.2vw,22px);background:var(--white);border:1px solid var(--line);border-left:2px solid var(--orange);border-radius:var(--r);font-size:clamp(13.8px,1.85vw,15px);line-height:1.75;font-weight:700;letter-spacing:-0.02em;color:var(--ink-2);word-break:keep-all}
 
+  /* ---------- value proof: client voices ---------- */
+  .voices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);gap:clamp(12px,1.8vw,20px);margin-top:clamp(24px,3.4vw,36px);align-items:start}
+  .voice{margin:0;min-width:0}
+  .shot-tall img{aspect-ratio:3/4;object-position:50% 0}
+  .voice figcaption{margin-top:9px;font-size:11.6px;line-height:1.6;color:var(--muted-2);word-break:keep-all}
+  .voice figcaption b{color:var(--muted);font-weight:700}
+  .voice-say{align-self:stretch;display:flex;flex-direction:column;gap:14px;background:var(--wine);color:var(--paper);border-radius:8px;padding:clamp(20px,2.6vw,28px)}
+  .vs-k{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:rgba(250,248,245,.55)}
+  .voice-say blockquote{margin:0;padding-left:13px;border-left:2px solid var(--orange);font-size:clamp(15px,1.9vw,17.5px);font-weight:700;line-height:1.55;letter-spacing:-0.03em;color:#fff;word-break:keep-all}
+  .vs-note{margin-top:auto;font-size:11.4px;line-height:1.6;color:rgba(250,248,245,.55);word-break:keep-all}
+  @media (max-width:860px){
+    .voices{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .voice-say{grid-column:1 / -1}
+  }
+  /* doubt-busting chain */
+  .doubts{margin-top:clamp(30px,4vw,44px);padding:clamp(18px,2.4vw,24px);background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r)}
+  .doubts-h{font-size:clamp(14.6px,1.9vw,16px);font-weight:800;letter-spacing:-0.03em;color:var(--ink);word-break:keep-all}
+  .doubts ol{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px;counter-reset:dq}
+  .doubts li{counter-increment:dq}
+  .doubts a{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line-2);background:var(--white);border-radius:99px;font-size:13px;font-weight:600;color:var(--ink-2);word-break:keep-all;transition:border-color .2s,color .2s}
+  .doubts a::before{content:counter(dq,decimal-leading-zero);font-size:10.5px;font-weight:800;color:var(--orange-d);font-feature-settings:"tnum"}
+  .doubts a:hover{border-color:var(--orange);color:var(--ink)}
+  .doubt{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-bottom:12px;font-size:clamp(14.4px,1.9vw,16px);font-weight:700;letter-spacing:-0.025em;color:var(--muted);word-break:keep-all}
+  .doubt span{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#fff;background:var(--ink);padding:3px 7px;border-radius:3px;transform:translateY(-1px)}
+
   /* ---------- lightbox ---------- */
   .lb{position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);background:rgba(12,9,7,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   .lb[hidden]{display:none}
@@ -760,10 +785,10 @@
       <span><b>그로우레인</b><small>GROWRAIN</small></span>
     </a>
     <nav class="nav" aria-label="주요 섹션">
+      <a href="#proof">가치 입증</a>
       <a href="#work">하는 일</a>
       <a href="#belief">판단 설계</a>
       <a href="#story">대표 이야기</a>
-      <a href="#proof">가치 입증</a>
       <a href="#process">진행 순서</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -776,11 +801,11 @@
   </div>
   <div class="progress" aria-hidden="true"><i id="progBar"></i></div>
   <div class="menu" id="menu">
+    <a href="#proof">가치 입증</a>
     <a href="#work">그로우레인이 하는 일</a>
     <a href="#belief">판단 설계</a>
     <a href="#story">대표 이야기</a>
     <a href="#mg">마스터그린</a>
-    <a href="#proof">가치 입증</a>
     <a href="#compare">외주와 자립의 차이</a>
     <a href="#fit">맞는 분 / 맞지 않는 분</a>
     <a href="#process">진행 순서</a>
@@ -806,7 +831,7 @@
         <p class="hero-claim">광고가 아니라, 대표의 판단 설계가 먼저입니다.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#contact">20분 무료 구조 진단 신청</a>
-          <a class="btn btn-ghost" href="#work">무엇을 하는지 보기</a>
+          <a class="btn btn-ghost" href="#proof">달라진 사례 먼저 보기</a>
         </div>
         <p class="hero-note"><span>상담 1회</span><i>·</i><span>비용 없음</span><i>·</i><span>강매 없음</span><i>·</i><span>영업 전화 없음</span></p>
       </div>
@@ -843,10 +868,132 @@
     </div>
   </section>
 
-  <!-- ================= 01 WORK ================= -->
+  <!-- ================= 01 PROOF ================= -->
+  <section class="sec" id="proof">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">01</span><i class="dash" aria-hidden="true"></i><span class="lab">가치 입증</span></div>
+      <h2 class="sec-title reveal">말보다 먼저,<br><span class="thin">화면으로 보여 드립니다.</span></h2>
+      <p class="sec-sub reveal d1">함께한 대표님이 보낸 메시지, 제가 직접 돌리는 사업, 제 손으로 한 현장. <b>사진을 먼저 보시고, 설명은 그다음에 들으셔도 됩니다.</b></p>
+
+      <div class="voices reveal d1">
+        <figure class="voice">
+          <button class="shot shot-tall" type="button" data-caption="함께한 대표님의 메시지 · 2024년 8월 — 피드백대로 글을 올린 뒤 문의가 하루 4~6건">
+            <img src="proof-04-chat-inquiry.jpg" alt="고객 대화 캡처. 최근 올린 글이 반응이 좋았던 것 같아요. 피드백 해주신 대로 적용하니 반응이 바로 오더라고요. 문의는 하루에 4~6 정도 들어오고 있고, 실제 결제 비중이 확실히 높아요." width="720" height="1037" loading="lazy" decoding="async">
+            <span class="shot-zoom" aria-hidden="true">크게 보기</span>
+          </button>
+          <figcaption><b>고객 대화</b> · 2024.08 · 글 방향을 바꾼 뒤</figcaption>
+        </figure>
+        <figure class="voice">
+          <button class="shot shot-tall" type="button" data-caption="함께한 대표님의 메시지 — 알려 준 순서대로 진행한 뒤 한 달 계약 4건">
+            <img src="proof-05-chat-contract.jpg" alt="고객 대화 캡처. 대표님 지난주에 발주 하나 더 들어왔어요. 진짜 시키는 대로 하니까 되네요. 이번 건까지 4건이요. 이번 계약은 890만 원인데 850만 원에 네고해 줬어요." width="720" height="1050" loading="lazy" decoding="async">
+            <span class="shot-zoom" aria-hidden="true">크게 보기</span>
+          </button>
+          <figcaption><b>고객 대화</b> · 순서대로 실행한 뒤</figcaption>
+        </figure>
+        <div class="voice-say">
+          <p class="vs-k">고객이 직접 보낸 말</p>
+          <blockquote>“피드백 해주신 대로 적용하니<br>반응이 바로 오더라고요.”</blockquote>
+          <blockquote>“문의는 하루에<br>4~6 정도 들어오고 있구요.”</blockquote>
+          <blockquote>“진짜 시키는 대로 하니까 되네요.”</blockquote>
+          <p class="vs-note">개인정보 보호를 위해 이름과 사진은 가렸습니다. 대화 내용은 고치지 않았습니다.</p>
+        </div>
+      </div>
+
+      <div class="ev-wrap reveal d1">
+        <p class="ev-legend">BEFORE 기존 방식 <i aria-hidden="true">→</i> TURN 기준 전환 <i aria-hidden="true">→</i> <b>AFTER 달라진 결과</b></p>
+
+        <article class="ev reveal d1">
+          <figure class="ev-shot">
+            <button class="shot" type="button" data-caption="마스터그린 — 합격 못 하면 비용을 받지 않습니다">
+              <img src="proof-01-mastergreen.jpg" alt="마스터그린 홈페이지 첫 화면. 합격 못 하면 비용을 받지 않습니다. 20년, 10대 중 9대, 0원, 하루 3대" width="1680" height="945" loading="lazy" decoding="async">
+              <span class="shot-zoom" aria-hidden="true">크게 보기</span>
+            </button>
+            <figcaption><b>마스터그린</b> · 합격 못 하면 비용을 받지 않습니다 (mastergreencar.com)</figcaption>
+          </figure>
+          <div class="ev-body">
+            <div class="ev-top">
+              <span class="ev-no">01</span>
+              <span class="ev-cat">포지셔닝 전환 · 마스터그린</span>
+            </div>
+            <h3>단순 검사 대행에서, 불합격 해결로</h3>
+            <ul class="steps3">
+              <li class="s-before"><span class="lab">BEFORE · 기존 방식</span><b>검사만 넘기는 대행</b><p>불합격이 나오면 그 뒤는 고객 몫이었습니다.</p></li>
+              <li class="s-turn"><span class="lab">TURN · 기준을 바꾼 전환점</span><b>합격까지 책임 · 하루 3대</b><p>합격 못 하면 1원도 받지 않습니다.</p></li>
+              <li class="s-after"><span class="lab">AFTER · 달라진 결과</span><b>신뢰로 찾아오는 문의</b><p>시작은 글 다섯 개, 지금도 그 글이 문의를 만듭니다.</p></li>
+            </ul>
+            <p class="ev-why"><b>WHY</b><span>다른 곳은 검사 가격을 말하고, 여기는 합격까지의 책임을 말합니다. 비교할 곳이 없어졌습니다.</span></p>
+          </div>
+        </article>
+
+        <article class="ev reveal d1">
+          <figure class="ev-shot">
+            <button class="shot" type="button" data-caption="2024년 보일러 6대 세관 · 이상 펌프 2대 수리 현장">
+              <img src="proof-02-field.jpg" alt="보일러 버너 앞에서 계기반을 확인하는 설비 세관 작업 현장" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="shot-zoom" aria-hidden="true">크게 보기</span>
+            </button>
+            <figcaption><b>현장 사진</b> · 2024년 보일러 6대 세관 · 이상 펌프 2대 수리</figcaption>
+          </figure>
+          <div class="ev-body">
+            <div class="ev-top">
+              <span class="ev-no">02</span>
+              <span class="ev-cat">단가 경쟁 탈출 · 현장 업종</span>
+            </div>
+            <h3>싸게 많이에서, 가치를 알아보는 고객에게</h3>
+            <ul class="steps3">
+              <li class="s-before"><span class="lab">BEFORE · 기존 방식</span><b>싸게 많이</b><p>단가가 기준이 되면 남는 것도, 값을 알아주는 손님도 없습니다.</p></li>
+              <li class="s-turn"><span class="lab">TURN · 기준을 바꾼 전환점</span><b>가족 기준 · 만족 원칙</b><p>가족이 쓰는 설비와 같은 기준으로 일했습니다.</p></li>
+              <li class="s-after"><span class="lab">AFTER · 달라진 결과</span><b>값을 알아보는 고객</b><p>가격 흥정 대신 기준이 남았습니다.</p></li>
+            </ul>
+            <p class="ev-why"><b>WHY</b><span>싸게 하는 곳은 계속 싸게 해야 하지만, 기준을 말하는 곳은 그 기준을 알아보는 손님과 만납니다.</span></p>
+          </div>
+        </article>
+
+        <article class="ev reveal d1">
+          <figure class="ev-shot">
+            <button class="shot" type="button" data-caption="유튜브 @jamesjjo — 구독자 2.84천 · 영상 43개">
+              <img src="proof-03-jamesjjo.jpg" alt="제임스쪼 유튜브 채널. 구독자 2.84천명, 동영상 43개" width="1511" height="850" loading="lazy" decoding="async">
+              <span class="shot-zoom" aria-hidden="true">크게 보기</span>
+            </button>
+            <figcaption><b>유튜브</b> · @jamesjjo — 구독자 2.84천 · 영상 43개</figcaption>
+          </figure>
+          <div class="ev-body">
+            <div class="ev-top">
+              <span class="ev-no">03</span>
+              <span class="ev-cat">자산 축적 · 그로우레인</span>
+            </div>
+            <h3>끄면 사라지는 홍보에서, 남는 구조로</h3>
+            <ul class="steps3">
+              <li class="s-before"><span class="lab">BEFORE · 기존 방식</span><b>계약이 끝나면 사라지는 홍보</b><p>광고를 끄면 문의도 멈춥니다.</p></li>
+              <li class="s-turn"><span class="lab">TURN · 기준을 바꾼 전환점</span><b>대표님 명의의 웹·콘텐츠·AI</b><p>계정·도메인·소스까지 처음부터 대표님 명의로.</p></li>
+              <li class="s-after"><span class="lab">AFTER · 달라진 결과</span><b>시간이 갈수록 쌓이는 자산</b><p>제가 빠져도 돌아갑니다.</p></li>
+            </ul>
+            <p class="ev-why"><b>WHY</b><span>지출은 끄면 끝나지만, 자산은 쌓이면 남습니다.</span></p>
+          </div>
+        </article>
+
+        <p class="ev-close">위 증거들의 공통점은 하나입니다. 광고를 더 산 게 아니라, 기준을 바꾸고 그 기준이 남는 구조를 만들었습니다.</p>
+      </div>
+
+      <nav class="doubts reveal" aria-label="자주 드는 의심">
+        <p class="doubts-h">그래도 의심이 남는 게 당연합니다. 아래에서 하나씩 답합니다.</p>
+        <ol>
+          <li><a href="#work">그래서 정확히 뭘 해 주는 건데요?</a></li>
+          <li><a href="#belief">홈페이지 하나 바꾼다고 달라지나요?</a></li>
+          <li><a href="#story">현장 일을 알긴 하는 사람인가요?</a></li>
+          <li><a href="#mg">본인 사업도 그렇게 하나요?</a></li>
+          <li><a href="#compare">결국 대행사랑 똑같은 거 아닌가요?</a></li>
+          <li><a href="#fit">저 같은 사람도 되나요?</a></li>
+          <li><a href="#process">얼마나 걸리고, 저는 뭘 하면 되나요?</a></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ================= 02 WORK ================= -->
   <section class="sec" id="work" style="background:var(--paper-2);border-top:1px solid var(--line)">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="num">01</span><i class="dash" aria-hidden="true"></i><span class="lab">하는 일</span></div>
+      <div class="sec-head reveal"><span class="num">02</span><i class="dash" aria-hidden="true"></i><span class="lab">하는 일</span></div>
+      <p class="doubt reveal"><span>의심 01</span>“그래서 정확히 뭘 해 주는 건데요?”</p>
       <h2 class="sec-title reveal">문의가 끊기지 않으려면,<br><span class="thin">네 가지가 이어져야 합니다.</span></h2>
       <p class="sec-sub reveal d1">보여야 하고, 찾아져야 하고, 믿을 근거가 쌓여야 하고, 사장님 손으로 계속 굴러가야 합니다. 하나만 있으면 금방 멈춥니다. <b>단계마다 판단 기준부터 정하고, 필요한 것만 만듭니다.</b></p>
 
@@ -900,10 +1047,11 @@
     </div>
   </section>
 
-  <!-- ================= 02 BELIEF ================= -->
+  <!-- ================= 03 BELIEF ================= -->
   <section class="sec" id="belief">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="num">02</span><i class="dash" aria-hidden="true"></i><span class="lab">판단 설계</span></div>
+      <div class="sec-head reveal"><span class="num">03</span><i class="dash" aria-hidden="true"></i><span class="lab">판단 설계</span></div>
+      <p class="doubt reveal"><span>의심 02</span>“홈페이지 하나 바꾼다고 달라지나요?”</p>
       <h2 class="sec-title reveal">방향이 어긋난 기준이<br><span class="thin">잘못된 결정을 만듭니다.</span></h2>
       <p class="sec-sub reveal d1">사업이 막히는 이유는 대개 실력이 아니라 판단입니다. 그 판단 밑에는, 한 번도 점검해 보지 않은 기준이 깔려 있습니다. <b>툴이나 광고를 붙이기 전에, 돈과 시간이 새는 사업 판단 기준부터 함께 점검합니다.</b></p>
 
@@ -956,10 +1104,11 @@
     </div>
   </section>
 
-  <!-- ================= 03 STORY ================= -->
+  <!-- ================= 04 STORY ================= -->
   <section class="story" id="story">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="num">03</span><i class="dash" aria-hidden="true"></i><span class="lab">대표 이야기</span></div>
+      <div class="sec-head reveal"><span class="num">04</span><i class="dash" aria-hidden="true"></i><span class="lab">대표 이야기</span></div>
+      <p class="doubt reveal"><span>의심 03</span>“현장 일을 알긴 하는 사람인가요?”</p>
       <div class="story-grid">
         <div>
           <h2 class="sec-title reveal">책상이 아니라,<br><span class="thin">현장에서 배웠습니다.</span></h2>
@@ -1061,10 +1210,11 @@
   </section>
 
 
-  <!-- ================= 04 MASTERGREEN ================= -->
+  <!-- ================= 05 MASTERGREEN ================= -->
   <section class="sec" id="mg">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="num">04</span><i class="dash" aria-hidden="true"></i><span class="lab">실증</span></div>
+      <div class="sec-head reveal"><span class="num">05</span><i class="dash" aria-hidden="true"></i><span class="lab">실증</span></div>
+      <p class="doubt reveal"><span>의심 04</span>“본인 사업도 그렇게 하나요?”</p>
       <h2 class="sec-title reveal">말보다 먼저,<br><span class="thin">제 사업에서 검증했습니다.</span></h2>
       <p class="sec-sub reveal d1">사례를 늘리지 않았습니다. 대신 지금도 제가 직접 돌리는 곳 하나와, 그 구조가 바꾼 세 가지를 숫자 없이 적었습니다.</p>
 
@@ -1107,94 +1257,11 @@
     </div>
   </section>
 
-  <!-- ================= 05 PROOF ================= -->
-  <section class="sec" id="proof">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="num">05</span><i class="dash" aria-hidden="true"></i><span class="lab">가치 입증</span></div>
-      <h2 class="sec-title reveal">기준을 바꾸니,<br><span class="thin">결과가 달라졌습니다.</span></h2>
-      <p class="sec-sub reveal d1">설명보다 화면이 빠릅니다. <b>무엇을 바꿨고, 그 뒤에 무엇이 달라졌는지</b>를 사진으로 먼저 보여 드립니다.</p>
-
-      <div class="ev-wrap reveal d1">
-        <p class="ev-legend">BEFORE 기존 방식 <i aria-hidden="true">→</i> TURN 기준 전환 <i aria-hidden="true">→</i> <b>AFTER 달라진 결과</b></p>
-
-        <article class="ev reveal d1">
-          <figure class="ev-shot">
-            <button class="shot" type="button" data-caption="마스터그린 — 합격 못 하면 비용을 받지 않습니다">
-              <img src="proof-01-mastergreen.jpg" alt="마스터그린 홈페이지 첫 화면. 합격 못 하면 비용을 받지 않습니다. 20년, 10대 중 9대, 0원, 하루 3대" width="1680" height="945" loading="lazy" decoding="async">
-              <span class="shot-zoom" aria-hidden="true">크게 보기</span>
-            </button>
-            <figcaption><b>마스터그린</b> · 합격 못 하면 비용을 받지 않습니다 (mastergreencar.com)</figcaption>
-          </figure>
-          <div class="ev-body">
-            <div class="ev-top">
-              <span class="ev-no">01</span>
-              <span class="ev-cat">포지셔닝 전환 · 마스터그린</span>
-            </div>
-            <h3>단순 검사 대행에서, 불합격 해결로</h3>
-            <ul class="steps3">
-              <li class="s-before"><span class="lab">BEFORE · 기존 방식</span><b>검사만 넘기는 대행</b><p>불합격이 나오면 그 뒤는 고객 몫이었습니다.</p></li>
-              <li class="s-turn"><span class="lab">TURN · 기준을 바꾼 전환점</span><b>합격까지 책임 · 하루 3대</b><p>합격 못 하면 1원도 받지 않습니다.</p></li>
-              <li class="s-after"><span class="lab">AFTER · 달라진 결과</span><b>신뢰로 찾아오는 문의</b><p>시작은 글 다섯 개, 지금도 그 글이 문의를 만듭니다.</p></li>
-            </ul>
-            <p class="ev-why"><b>WHY</b><span>다른 곳은 검사 가격을 말하고, 여기는 합격까지의 책임을 말합니다. 비교할 곳이 없어졌습니다.</span></p>
-          </div>
-        </article>
-
-        <article class="ev reveal d1">
-          <figure class="ev-shot">
-            <button class="shot" type="button" data-caption="2024년 보일러 6대 세관 · 이상 펌프 2대 수리 현장">
-              <img src="proof-02-field.jpg" alt="보일러 버너 앞에서 계기반을 확인하는 설비 세관 작업 현장" width="1600" height="900" loading="lazy" decoding="async">
-              <span class="shot-zoom" aria-hidden="true">크게 보기</span>
-            </button>
-            <figcaption><b>현장 사진</b> · 2024년 보일러 6대 세관 · 이상 펌프 2대 수리</figcaption>
-          </figure>
-          <div class="ev-body">
-            <div class="ev-top">
-              <span class="ev-no">02</span>
-              <span class="ev-cat">단가 경쟁 탈출 · 현장 업종</span>
-            </div>
-            <h3>싸게 많이에서, 가치를 알아보는 고객에게</h3>
-            <ul class="steps3">
-              <li class="s-before"><span class="lab">BEFORE · 기존 방식</span><b>싸게 많이</b><p>단가가 기준이 되면 남는 것도, 값을 알아주는 손님도 없습니다.</p></li>
-              <li class="s-turn"><span class="lab">TURN · 기준을 바꾼 전환점</span><b>가족 기준 · 만족 원칙</b><p>가족이 쓰는 설비와 같은 기준으로 일했습니다.</p></li>
-              <li class="s-after"><span class="lab">AFTER · 달라진 결과</span><b>값을 알아보는 고객</b><p>가격 흥정 대신 기준이 남았습니다.</p></li>
-            </ul>
-            <p class="ev-why"><b>WHY</b><span>싸게 하는 곳은 계속 싸게 해야 하지만, 기준을 말하는 곳은 그 기준을 알아보는 손님과 만납니다.</span></p>
-          </div>
-        </article>
-
-        <article class="ev reveal d1">
-          <figure class="ev-shot">
-            <button class="shot" type="button" data-caption="유튜브 @jamesjjo — 구독자 2.84천 · 영상 43개">
-              <img src="proof-03-jamesjjo.jpg" alt="제임스쪼 유튜브 채널. 구독자 2.84천명, 동영상 43개" width="1511" height="850" loading="lazy" decoding="async">
-              <span class="shot-zoom" aria-hidden="true">크게 보기</span>
-            </button>
-            <figcaption><b>유튜브</b> · @jamesjjo — 구독자 2.84천 · 영상 43개</figcaption>
-          </figure>
-          <div class="ev-body">
-            <div class="ev-top">
-              <span class="ev-no">03</span>
-              <span class="ev-cat">자산 축적 · 그로우레인</span>
-            </div>
-            <h3>끄면 사라지는 홍보에서, 남는 구조로</h3>
-            <ul class="steps3">
-              <li class="s-before"><span class="lab">BEFORE · 기존 방식</span><b>계약이 끝나면 사라지는 홍보</b><p>광고를 끄면 문의도 멈춥니다.</p></li>
-              <li class="s-turn"><span class="lab">TURN · 기준을 바꾼 전환점</span><b>대표님 명의의 웹·콘텐츠·AI</b><p>계정·도메인·소스까지 처음부터 대표님 명의로.</p></li>
-              <li class="s-after"><span class="lab">AFTER · 달라진 결과</span><b>시간이 갈수록 쌓이는 자산</b><p>제가 빠져도 돌아갑니다.</p></li>
-            </ul>
-            <p class="ev-why"><b>WHY</b><span>지출은 끄면 끝나지만, 자산은 쌓이면 남습니다.</span></p>
-          </div>
-        </article>
-
-        <p class="ev-close">세 증거의 공통점은 하나입니다. 광고를 더 산 게 아니라, 기준을 바꾸고 그 기준이 남는 구조를 만들었습니다.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= 06 COMPARE ================= -->
   <section class="sec" id="compare" style="background:var(--paper-2);border-top:1px solid var(--line)">
     <div class="wrap">
       <div class="sec-head reveal"><span class="num">06</span><i class="dash" aria-hidden="true"></i><span class="lab">방식의 차이</span></div>
+      <p class="doubt reveal"><span>의심 05</span>“결국 대행사랑 똑같은 거 아닌가요?”</p>
       <h2 class="sec-title reveal">외주와 자립은,<br><span class="thin">남는 것이 다릅니다.</span></h2>
       <p class="sec-sub reveal d1">같은 돈과 시간을 써도, 무엇이 내 것으로 남는지가 다릅니다. 다섯 줄이면 보입니다.</p>
 
@@ -1241,6 +1308,7 @@
   <section class="sec" id="fit">
     <div class="wrap">
       <div class="sec-head reveal"><span class="num">07</span><i class="dash" aria-hidden="true"></i><span class="lab">적합</span></div>
+      <p class="doubt reveal"><span>의심 06</span>“저 같은 사람도 되나요?”</p>
       <h2 class="sec-title reveal">모두에게 맞는 구조는 없습니다.<br><span class="thin">먼저 솔직하게 말씀드립니다.</span></h2>
       <p class="sec-sub reveal d1">판단 기준을 함께 점검하고, 결국 사장님이 직접 굴려야 하는 일입니다. 그래서 <b>배우고 바꿀 의지가 있는 분</b>과 오래 갑니다.</p>
 
@@ -1275,6 +1343,7 @@
   <section class="sec" id="process" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head reveal"><span class="num">08</span><i class="dash" aria-hidden="true"></i><span class="lab">진행 순서</span></div>
+      <p class="doubt reveal"><span>의심 07</span>“얼마나 걸리고, 저는 뭘 하면 되나요?”</p>
       <h2 class="sec-title reveal">방향에서 자립까지,<br><span class="thin">네 단계입니다.</span></h2>
       <p class="sec-sub reveal d1">길게 끌지 않습니다. 1단계에서 판단하시고, 필요한 만큼만 가십니다.</p>
 
